@@ -104,7 +104,7 @@ window.onresize = () =>
   });
 // Change these three settings to customize the party.
 const party = new Date("2026-12-23T20:00:00+05:30");
-const discord = "";
+const discord = "https://discord.gg/v6hnzEJA?event=1584963751860506776";
 const activities = [
   "Virtual cake cutting",
   "Fun online games",

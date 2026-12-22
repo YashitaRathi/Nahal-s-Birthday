@@ -1,30 +1,64 @@
 @font-face {
-  font-family: pixel;
-  src: url(assets/fonts/Press+Start+2P.ttf);
+  font-family: "Playfair Display";
+  src: url(assets/fonts/playfair-display.woff2);
+  font-weight: 700;
+  font-display: swap;
 }
 @font-face {
-  font-family: terminal;
+  font-family: "Cormorant Garamond";
+  src: url(assets/fonts/cormorant-garamond.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url(assets/fonts/space-grotesk.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(assets/fonts/ibm-plex-mono.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VT323";
   src: url(assets/fonts/VT323.ttf);
-}
-@font-face {
-  font-family: mono;
-  src: url(assets/fonts/Space+Mono.ttf);
+  font-weight: 400;
+  font-display: swap;
 }
 * {
   box-sizing: border-box;
 }
 :root {
-  --ink: #49355f;
-  --purple: #65518f;
-  --cream: #fff8ed;
-  --pink: #dba2bb;
-  --edge: inset 2px 2px white, inset -2px -2px #9880b0;
+  --bg-desktop: #10151c;
+  --bg-window: #26364a;
+  --bg-panel: #6e86a9;
+  --sky-blue: #a7bbd2;
+  --blush-pink: #f6c1d6;
+  --soft-mint: #a7c7b6;
+  --lavender: #d5c9e9;
+  --text-primary: #f3eff2;
+  --text-secondary: #d0dbe9;
+  --text-dark: #26364a;
+  --title-bar: #f4d8e5;
+  --border-light: #a7bbd2;
+  --button-primary: #f6c1d6;
+  --button-success: #a7c7b6;
+  --font-heading: "Playfair Display", serif;
+  --font-accent: "Cormorant Garamond", serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-pixel: "VT323", monospace;
+  --edge: inset 2px 2px var(--border-light), inset -2px -2px var(--bg-desktop);
 }
 body {
   margin: 0;
-  color: var(--ink);
-  font: 16px mono;
-  background: #d5c8ec url(assets/images/sky.svg) center/100% 100% fixed;
+  color: var(--text-primary);
+  font: 16px/1.45 var(--font-body);
+  background: var(--bg-desktop) url(assets/images/sky.svg) center/100% 100%
+    fixed;
   cursor: url(assets/icons/pointer.svg), auto;
 }
 main {
@@ -35,23 +69,23 @@ button,
 article,
 footer,
 aside {
-  background: #eee4fa;
-  border: 2px solid var(--ink);
+  background: var(--bg-window);
+  border: 2px solid var(--bg-desktop);
   box-shadow: var(--edge);
   color: inherit;
 }
 button {
   cursor: pointer;
-  font: 22px terminal;
+  font: 22px var(--font-pixel);
   padding: 4px 12px;
 }
 button:hover {
-  background: #ffd6e5;
+  background: var(--lavender);
 }
 button:active,
 button.selected {
-  box-shadow: inset 2px 2px #9782ab;
-  background: #dccfea;
+  box-shadow: inset 2px 2px var(--bg-panel);
+  background: var(--soft-mint);
 }
 nav {
   display: grid;
@@ -65,13 +99,13 @@ nav button {
   background: none;
   box-shadow: none;
   border: 2px solid transparent;
-  font: 20px terminal;
+  font: 20px var(--font-pixel);
   padding: 0;
   align-self: start;
 }
 nav button:hover {
   background: #ffffff40;
-  border: 2px dotted var(--purple);
+  border: 2px dotted var(--sky-blue);
 }
 nav img {
   width: 54px;
@@ -110,7 +144,7 @@ footer {
   border-width: 2px 0 0;
 }
 #start {
-  background: #ffc3d8;
+  background: var(--blush-pink);
   font-size: 24px;
 }
 #tasks {
@@ -124,7 +158,7 @@ footer {
   font-size: 19px;
 }
 time {
-  font: 21px terminal;
+  font: 21px var(--font-pixel);
   border: 2px inset white;
   padding: 5px 12px;
 }
@@ -146,7 +180,7 @@ article {
   padding: 5px;
   box-shadow:
     var(--edge),
-    6px 6px #49355f45;
+    6px 6px #0007;
   max-height: 97%;
   display: flex;
   flex-direction: column;
@@ -155,16 +189,16 @@ article {
   display: none !important;
 }
 header {
-  background: var(--purple);
-  color: white;
-  font: 23px terminal;
+  background: var(--title-bar);
+  color: var(--text-dark);
+  font: 23px var(--font-pixel);
   padding: 5px 6px;
   cursor: move;
   user-select: none;
   touch-action: none;
 }
 header button {
-  color: var(--ink);
+  color: var(--bg-desktop);
   width: 26px;
   height: 25px;
   padding: 0;
@@ -174,11 +208,11 @@ header button:first-of-type {
   margin-left: auto;
 }
 header button:last-child {
-  background: #ffbbd2;
+  background: var(--blush-pink);
 }
 article > div {
   overflow: auto;
-  background: var(--cream);
+  background: var(--bg-window);
   margin-top: 5px;
   border: 2px inset white;
   padding: 22px;
@@ -233,19 +267,19 @@ b,
 em,
 small,
 summary {
-  font: 22px terminal;
+  font: 22px var(--font-pixel);
 }
 b {
-  color: #975078;
+  color: var(--soft-mint);
   letter-spacing: 2px;
 }
 h1 {
-  font: 23px/1.5 pixel;
+  font: 700 clamp(20px, 6.7vw, 39px)/1.25 var(--font-heading);
   margin: 12px 0 4px;
-  text-shadow: 2px 3px #edbed5;
+  text-shadow: 2px 3px var(--bg-desktop);
 }
 em {
-  color: var(--purple);
+  color: var(--sky-blue);
   font-size: 25px;
 }
 .invite {
@@ -254,12 +288,12 @@ em {
   align-items: center;
   gap: 30px;
   margin: 20px 0;
-  border-block: 2px dashed #d8b9d4;
+  border-block: 2px dashed var(--bg-panel);
   padding: 20px 0;
   font-size: 15px;
 }
 h2 {
-  font: 32px terminal;
+  font: 600 32px var(--font-accent);
   margin: 0 0 6px;
 }
 dl {
@@ -269,7 +303,7 @@ dl {
   margin: 14px 0 0;
 }
 dt {
-  color: var(--purple);
+  color: var(--sky-blue);
   font-weight: bold;
 }
 dd {
@@ -279,33 +313,33 @@ summary {
   cursor: pointer;
 }
 .primary {
-  background: #ffb9d2;
-  font: 15px pixel;
+  background: var(--button-primary);
+  font: 25px var(--font-pixel);
   padding: 15px 25px;
   box-shadow:
     inset 3px 3px #ffe8f1,
     inset -3px -3px #d781a7,
-    3px 3px var(--ink);
+    3px 3px var(--bg-desktop);
   margin: 16px auto;
 }
 small {
   display: block;
   font-size: 19px;
-  color: var(--purple);
+  color: var(--sky-blue);
 }
 output {
-  font: 36px terminal;
-  background: var(--ink);
-  color: #ffcfdf;
+  font: 36px var(--font-pixel);
+  background: var(--bg-desktop);
+  color: var(--soft-mint);
   display: block;
   padding: 10px;
 }
 textarea,
 input {
   width: 100%;
-  font: 16px mono;
+  font: 16px var(--font-mono);
   padding: 8px;
-  background: white;
+  background: var(--bg-desktop);
   color: inherit;
 }
 @media (max-width: 610px) {
@@ -313,7 +347,7 @@ input {
     padding: 14px 10px;
   }
   h1 {
-    font-size: 4vw;
+    font-size: 6.65vw;
   }
   b {
     font-size: 18px;
@@ -363,19 +397,19 @@ li {
   place-content: center;
   justify-items: center;
   gap: 20px;
-  background: var(--ink);
-  color: var(--cream);
-  font: 24px terminal;
+  background: var(--bg-desktop);
+  color: var(--text-primary);
+  font: 24px var(--font-pixel);
 }
 #boot button {
-  color: var(--ink);
+  color: var(--bg-desktop);
 }
 strong {
-  font: 20px pixel;
-  color: #ffc3d8;
+  font: 700 32px var(--font-heading);
+  color: var(--blush-pink);
 }
 progress {
-  accent-color: #ffaccd;
+  accent-color: var(--blush-pink);
   width: 275px;
 }
 i {
@@ -392,5 +426,86 @@ i {
   }
   #app0 > div {
     padding-inline: 6px;
+  }
+}
+
+button,
+#boot button {
+  background: var(--sky-blue);
+  color: var(--text-dark);
+}
+nav button {
+  background: none;
+  color: var(--text-primary);
+  text-shadow: 1px 2px var(--bg-desktop);
+}
+nav button:hover {
+  background: var(--bg-window);
+}
+aside button {
+  color: var(--text-primary);
+  background: var(--bg-window);
+}
+aside button:hover,
+button:hover:not(nav button) {
+  background: var(--lavender);
+  color: var(--text-dark);
+}
+article,
+footer,
+aside {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+}
+article > div,
+time {
+  border: 2px inset var(--border-light);
+}
+time {
+  background: var(--bg-window);
+}
+.primary {
+  color: var(--text-dark);
+  padding: 10px 28px;
+}
+#app1 .primary {
+  background: var(--button-success);
+  box-shadow:
+    var(--edge),
+    3px 3px var(--bg-desktop);
+}
+#app1 .primary:hover {
+  background: var(--lavender);
+}
+h1 {
+  color: var(--blush-pink);
+}
+em {
+  font-family: var(--font-accent);
+  font-weight: 600;
+  color: var(--lavender);
+}
+h2 {
+  color: var(--title-bar);
+}
+dl {
+  font: 14px/1.5 var(--font-mono);
+  gap: 4px 10px;
+}
+dt,
+summary {
+  color: var(--soft-mint);
+}
+small,
+.invite {
+  color: var(--text-secondary);
+}
+:focus-visible {
+  outline: 2px solid var(--soft-mint);
+  outline-offset: 2px;
+}
+@media (max-width: 610px) {
+  dl {
+    font-size: 13px;
   }
 }

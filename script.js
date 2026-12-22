@@ -106,9 +106,11 @@ window.onresize = () =>
 const party = new Date("2026-12-23T20:00:00+05:30");
 const discord = "https://discord.gg/v6hnzEJA?event=1584963751860506776";
 const activities = [
-  "Virtual cake cutting",
+  "Cake cutting",
   "Fun online games",
   "Chit-chat and catch-up",
+  "Roast Nahal (with love)",
+  "Give Nahal a genuine compliment",
   "Birthday wishes",
   "A little surprise",
 ];
@@ -142,8 +144,16 @@ function render(i, box, win) {
     box.innerHTML =
       '<textarea aria-label="Party activities" rows="9"></textarea><small>Edits saved on this device</small>';
     const pad = box.firstChild;
-    pad.value = localStorage.plan ?? activities.map((a) => "• " + a).join("\n");
-    pad.oninput = () => (localStorage.plan = pad.value);
+    pad.value = localStorage.nahalPlanV2 ?? activities.map((a) => "• " + a).join("\n");
+    pad.oninput = () => (localStorage.nahalPlanV2 = pad.value);
+    // Keep earlier notes accessible without masking the new activities.
+    if (localStorage.plan) {
+      const previous = document.createElement("details");
+      previous.innerHTML = "<summary>Previous saved plan</summary><p></p>";
+      previous.lastChild.style.whiteSpace = "pre-wrap";
+      previous.lastChild.textContent = localStorage.plan;
+      box.append(previous);
+    }
   } else if (i === 5) {
     box.innerHTML =
       '<h2>Discord</h2><p>23 December · 8 PM IST</p><button class="primary">Join the Party ↗</button><p role="status"></p>';

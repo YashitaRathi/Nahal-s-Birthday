@@ -1,12 +1,13 @@
 const names = [
-  "Birthday.exe",
-  "RSVP.exe",
+  "Birthday.sh",
+  "RSVP.sh",
   "Guest_List.txt",
-  "Countdown.exe",
+  "Countdown.sh",
   "Party_Plan.txt",
-  "Connect.exe",
+  "Connect.sh",
   "Secret.zip",
   "Adult Responsibilities",
+  "Terminal",
 ];
 const find = (selector) => document.querySelector(selector);
 const menu = find("aside"),
@@ -31,9 +32,17 @@ find("#start").onclick = () => (menu.hidden = !menu.hidden);
 document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest("aside,#start")) menu.hidden = true;
 });
+function refreshFront() {
+  const visible = [...document.querySelectorAll("article:not([hidden])")];
+  const top = visible.sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
+  document
+    .querySelectorAll("article")
+    .forEach((w) => w.classList.toggle("front", w === top));
+}
 function focusApp(win) {
   win.hidden = false;
   win.style.zIndex = ++layer;
+  refreshFront();
   document
     .querySelectorAll("#tasks button")
     .forEach((b) => b.classList.toggle("selected", b === win.task));
@@ -61,6 +70,7 @@ function openApp(i) {
   const [min, close] = win.querySelectorAll("button");
   min.onclick = () => {
     win.hidden = true;
+    refreshFront();
     win.task.classList.remove("selected");
     win.task.focus();
   };
@@ -68,6 +78,7 @@ function openApp(i) {
     win.cleanup?.();
     win.task.remove();
     win.remove();
+    refreshFront();
     find("nav").children[i].focus();
   };
   win.task.onclick = () =>
@@ -78,7 +89,7 @@ function openApp(i) {
   };
   const bar = win.firstChild;
   bar.onpointerdown = (e) => {
-    if (e.target.closest("button") || innerWidth < 700) return;
+    if (e.target.closest("button") || innerWidth < 700 || e.pointerType === "touch") return;
     const x = e.clientX - win.offsetLeft,
       y = e.clientY - win.offsetTop;
     bar.setPointerCapture(e.pointerId);
@@ -119,12 +130,13 @@ function render(i, box, win) {
     box.innerHTML = `<b>✦ INCOMING PARTY REQUEST! ✦</b>
  <h1>NAHAL'S BIRTHDAY.EXE</h1>
  <em>A new level has been unlocked!</em>
- <div class="invite"><img width="194" src="assets/images/cake.svg" alt="Pink pixel birthday cake with three candles">
+ <div class="invite"><button class="mascot" aria-label="Open Nahal’s terminal"><img src="assets/images/cat.svg" alt="Birthday cat"><img width="194" src="assets/images/cake.svg" alt="Pink pixel birthday cake with three candles"><span>&gt;_ Open terminal</span></button>
  <div><h2>Besties, assemble!</h2>Distance is temporary, but bestie chaos is forever.
  <dl><dt>Date:</dt><dd>23 December 2026</dd><dt>Time:</dt><dd>8:00 PM IST</dd><dt>Location:</dt><dd>Discord</dd></dl></div></div>
  <details><summary>System requirements</summary>Stable Wi-Fi • Favourite snacks • Comfy clothes • Chaotic energy</details>
  <button class="primary">♥ Count me in!</button><small>Attendance is emotionally mandatory.</small>`;
-    box.querySelector("button").onclick = () => openApp(1);
+    box.querySelector(".primary").onclick = () => openApp(1);
+    box.querySelector(".mascot").onclick = () => openApp(8);
   } else if (i === 3) {
     box.innerHTML =
       "<h2>Time until the party</h2><output></output><p>23 December 2026 · 8 PM IST</p>";
@@ -144,7 +156,8 @@ function render(i, box, win) {
     box.innerHTML =
       '<textarea aria-label="Party activities" rows="9"></textarea><small>Edits saved on this device</small>';
     const pad = box.firstChild;
-    pad.value = localStorage.nahalPlanV2 ?? activities.map((a) => "• " + a).join("\n");
+    pad.value =
+      localStorage.nahalPlanV2 ?? activities.map((a) => "• " + a).join("\n");
     pad.oninput = () => (localStorage.nahalPlanV2 = pad.value);
     // Keep earlier notes accessible without masking the new activities.
     if (localStorage.plan) {
@@ -218,7 +231,8 @@ function extras(i, box, win) {
       },
       () => (status.textContent = "Guest list unavailable."),
     );
-  } else surprise(i, box);
+  } else if (i === 8) terminal(box);
+  else surprise(i, box);
 }
 function surprise(i, box) {
   if (i === 7) {
@@ -283,11 +297,11 @@ clock();
 setInterval(clock, 1000);
 const boot = find("#boot");
 const messages = [
-  "Starting Birthday OS...",
-  "Loading bestie memories...",
-  "Installing birthday chaos...",
-  "Connecting to Discord...",
-  "System ready!",
+  "$ boot nahal-linux",
+  "[ OK ] Mounting /home/nahal",
+  "[ OK ] Starting birthday.cat",
+  "[ OK ] Loading bestie bash",
+  "Welcome to Nahal OS!",
 ];
 let step = 0,
   timer;
@@ -307,3 +321,52 @@ find("#boot button").onclick = finish;
 desk.inert = find("footer").inert = true;
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
 else load();
+
+// A pretend shell. Only the birthday commands below can run.
+function terminal(box) {
+  box.innerHTML = `<div class="system"><img src="assets/images/cat.svg" alt="Birthday cat">
+  <div><strong>Nahal Linux</strong><br>Birthday edition · 23.12<br>Shell: Bestie Bash<br>Root user: the cat</div></div>
+  <div class="history" role="log" aria-label="Terminal output"></div>
+  <form><label for="cmd">bestie@nahal:~$</label><input id="cmd" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"><button aria-label="Run command">↵</button></form>
+  <div class="commands"></div>`;
+  const history = box.querySelector(".history");
+  const input = box.querySelector("input");
+  const replies = {
+    roast: ["Nahal can install Linux from scratch but still needs three reminders to unmute.", "Nahal said ‘one quick update’ and we lost him for the weekend."],
+    love: ["Nahal, you make a voice call feel like we’re all in the same room.", "The best part of logging on is seeing your name light up, Nahal."],
+    "pet cat": ["Prrrr… You have been granted lap access.", "The cat walked across the keyboard. Happy biiiiirthday, Nahal!"]
+  };
+  const commands = ["pet cat","roast","love","neofetch","party","clear"];
+  function run(value) {
+    const cmd = value.trim().toLowerCase();
+    if (!cmd) return;
+    input.value = "";
+    if (cmd === "clear") {history.replaceChildren(); return;}
+    let reply = "Command not found. Try help.";
+    const key = cmd.replace(/^sudo (roast|love) nahal$/, "$1");
+    if (Object.hasOwn(replies,key)) {
+      const choices = replies[key];
+      reply = choices[0];
+      choices.push(choices.shift());
+      if (key === "pet cat") celebrate();
+    } else if (cmd === "help") reply = [...commands,"whoami","excuses","help"].join(" · ");
+    else if (cmd === "whoami") reply = "Certified bestie of Nahal ♥";
+    else if (cmd === "neofetch") reply = "OS: Nahal Linux\nKernel: 23.12.2026\nRAM: 99% memes, 1% cake\nUptime: Another year survived!";
+    else if (cmd === "excuses") reply = "Permission denied. Attendance is emotionally mandatory.";
+    else if (cmd === "party") {reply = "Opening the Discord invite…"; openApp(5);}
+    const line = document.createElement("div");
+    const prompt = document.createElement("span");
+    prompt.textContent = "$ " + cmd;
+    line.append(prompt, "\n" + reply);
+    history.append(line);
+    history.scrollTop = history.scrollHeight;
+  }
+  box.querySelector("form").onsubmit = e => {e.preventDefault(); run(input.value);};
+  for (const cmd of commands) {
+    const button = document.createElement("button");
+    button.textContent = cmd;
+    button.onclick = () => run(cmd);
+    box.lastElementChild.append(button);
+  }
+  run("whoami");
+}

@@ -183,9 +183,9 @@ function extras(i, box, win) {
         celebrate();
       } catch (err) {
         form.lastChild.textContent =
-          preview || err.code === "functions/already-exists"
+          preview || err.code === "duplicate"
             ? "Name taken or storage unavailable. Check the list or add an initial."
-            : "Could not save. Wait ten seconds and try again.";
+            : "Could not confirm. Check the list first. Only one RSVP per browser is allowed.";
         button.disabled = false;
       }
     };

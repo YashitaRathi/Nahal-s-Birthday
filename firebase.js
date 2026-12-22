@@ -1,25 +1,42 @@
-// Leave null for a browser-only preview. See README before switching to live mode.
-const config = null;
-const siteKey = "";
-export const preview = !config;
+// Keep preview on until the backend and privacy rules have been verified.
+const config = {
+  apiKey: "AIzaSyDenUKIAED3lpEXFzqv97a0ys1FEkf3LCk",
+  authDomain: "nahal-birthday.firebaseapp.com",
+  projectId: "nahal-birthday",
+  storageBucket: "nahal-birthday.firebasestorage.app",
+  messagingSenderId: "1036285866961",
+  appId: "1:1036285866961:web:da95507f2580850679e6f0",
+};
+const backendReady = true;
+export const preview = !backendReady;
 let ready;
 async function connect() {
   const base = "https://www.gstatic.com/firebasejs/11.10.0/firebase-";
-  const [app, check, db, fn] = await Promise.all(
-    ["app", "app-check", "firestore", "functions"].map(
-      (n) => import(base + n + ".js"),
-    ),
+  const [app, auth, db] = await Promise.all(
+    ["app", "auth", "firestore"].map(n => import(base + n + ".js"))
   );
   const instance = app.initializeApp(config);
-  check.initializeAppCheck(instance, {
-    provider: new check.ReCaptchaV3Provider(siteKey),
-    isTokenAutoRefreshEnabled: true,
-  });
-  return {
-    db,
-    guests: db.collection(db.getFirestore(instance), "guests"),
-    submit: fn.httpsCallable(fn.getFunctions(instance), "join"),
-  };
+  const store = db.getFirestore(instance);
+  const guests = db.collection(store, "guests");
+  async function submit({ name, message }) {
+    const session = auth.getAuth(instance);
+    await session.authStateReady();
+    const user = session.currentUser ?? (await auth.signInAnonymously(session)).user;
+    const guest = db.doc(guests, name.toLowerCase());
+    // The rules require both documents in the same commit, even for a blank note.
+    const batch = db.writeBatch(store);
+    batch.set(guest, { name });
+    batch.set(db.doc(store, "messages", user.uid), { name, message });
+    try {
+      await batch.commit();
+    } catch (error) {
+      if (error.code === "permission-denied" && (await db.getDocFromServer(guest)).exists()) {
+        throw Object.assign(new Error("Name taken"), { code: "duplicate" });
+      }
+      throw error;
+    }
+  }
+  return { db, guests, submit };
 }
 export async function join(name, message) {
   if (preview) {
@@ -52,7 +69,8 @@ export function listen(show, fail) {
       if (!closed)
         stop = db.onSnapshot(
           guests,
-          (s) => show(s.docs.map((d) => d.data().name)),
+          { includeMetadataChanges: true },
+          (s) => { if (!s.metadata.hasPendingWrites) show(s.docs.map(d => d.data().name)); },
           fail,
         );
     })

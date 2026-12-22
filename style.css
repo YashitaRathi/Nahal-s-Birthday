@@ -57,7 +57,7 @@ body {
   margin: 0;
   color: var(--text-primary);
   font: 16px/1.45 var(--font-body);
-  background: var(--bg-desktop) url(assets/images/sky.svg) center/100% 100%
+  background: var(--bg-desktop) url(assets/images/sky.svg?v=midnight1) center/100% 100%
     fixed;
   cursor: url(assets/icons/pointer.svg), auto;
 }

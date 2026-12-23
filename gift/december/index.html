@@ -342,8 +342,8 @@ for(const row of el('script').textContent.trim().split('\n')){
 names.forEach((n,i)=>{
  const f=document.createElement('figure')
  f.innerHTML='<i></i><figcaption>'+n+'</figcaption>'
- if(["Tahir","Savini","Theresa"].includes(n)){
-  f.firstChild.style.background="url("+n.toLowerCase()+".webp?v=35) center/cover"
+ if(["Tahir","Savini","Theresa","Yashita"].includes(n)){
+  f.firstChild.style.background="url("+n.toLowerCase()+".webp?v=36) center/cover"
   f.firstChild.style.imageRendering="auto"
  }
  else f.firstChild.style.backgroundPosition=(i%4*100/3)+'% '+(i<4?0:100)+'%'

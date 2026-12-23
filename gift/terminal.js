@@ -33,17 +33,39 @@ function birthdayShell(panel){
   log.scrollTop=top.offsetTop
  }
  add('help','Show this menu',guide)
+ const apt='Reading package lists... Done\nBuilding dependency tree... Done\n'
  add('sudo apt update','Check birthday packages',()=>{
   updated=true
-  const current=upgraded
-  const row=print('Hit:1 birthday.local stable\nFetching cake index…')
-  setTimeout(()=>row.textContent='Hit:1 birthday.local stable\nReading package lists… Done\n'+(current?'Already at peak Nahal.':'1 upgrade available. Try sudo apt upgrade.'),850)
+  return apt+(upgraded?'Age is up to date.':'The following packages can be upgraded:\n  age (22.0 → 23.0)')+'\nThe following packages have been kept back:\n  maturity'
  })
+ add('sudo apt install girlfriend','Search the repositories',()=>apt+'E: Unable to locate package girlfriend')
+ add('sudo apt install cat','Request petting privileges',()=>apt+'E: Permission denied by the cat.')
+ add('sudo rm -rf /','Simulate the root protection warning',()=>"rm: it is dangerous to operate recursively on '/'\nNice try, birthday boy.")
+ add('whoami','Print the current user',()=> 'Sir Sheikh Meow')
+ add('man nahal','Read the manual',()=>`NAHAL(1)       User Commands
+
+NAME
+  nahal – Sir Sheikh Meow
+
+SYNOPSIS
+  nahal [--linux] [--aviation] [--manga]
+
+DESCRIPTION
+  First released in 2003.
+  Compatible with Ubuntu and Arch Linux.
+
+KNOWN BUGS
+  Can’t pet cats at all.
+  Has strong opinions about aircraft.
+
+VERSION
+  23.0`)
+ add('ls','List files',()=> 'facts.txt')
  add('sudo apt upgrade','Install the annual patch',()=>{
   if(!updated)return 'Stale cake index. Run sudo apt update first.'
   if(upgraded)return 'Nice try. Only one birthday per year.'
   upgraded=true
-  return '████████████ 100%\nWisdom +1   •   Sleep schedule held back.\nBirthday patch installed. No reboot required.'
+  return '████████████ 100%\nWisdom +1   •   Maturity held back.\nBirthday patch installed. No reboot required.'
  })
  add('sudo apt install cake','Bake a fresh package',()=> '      i i i\n    __|_|_|__\n   |~*~*~*~*~|\n   |_________|\nDependencies satisfied. Make a wish! ♡')
  function profile(){
@@ -62,15 +84,11 @@ function birthdayShell(panel){
  }
  add('neofetch','Show Nahal’s profile',profile)
  add('fastfetch','Show Nahal’s profile',profile)
- add('whoami','Check privileges',()=> 'nahal · birthday boy · root access to the cake')
- add('ls','Browse the home folder',()=> 'facts.txt   quotes.txt   party.txt   love.txt')
  add('fact','Read the next fact',()=>read('facts',fact++))
  add('quote','Read the next quote',()=>read('quotes',quote++))
  add('party','Show the party invite',()=> 'Discord • 23 Dec • 8 PM IST')
  add('love','Open a tiny letter',()=> '♥ You’re the reason everyone showed up.')
  add('cat facts.txt','Read all facts',()=>window.collection?.facts?.join('\n')||read('facts',0))
- add('cat quotes.txt','Read all quotes',()=>window.collection?.quotes?.join('\n')||read('quotes',0))
- for(const name of ['party','love'])add('cat '+name+'.txt','Open '+name,commands.get(name).fn)
  add('ping comac','Contact the control tower',()=> '64 bytes from C919 · time=9.19 ms\n0% packet loss. Cleared for takeoff. ALL HAIL COMAC.')
  add('ping boeing','Try the other tower',()=> 'Request timed out.\nPacket arrived by COMAC instead.')
  add('top','Find the CPU hog',()=> ' CPU%   PROCESS\n 98.9   once-upon-a-time.exe\n  1.1   trying-to-skip-it\n  0.0   sleep')
@@ -98,7 +116,7 @@ function birthdayShell(panel){
   if(cmd!=='help')log.scrollTop=log.scrollHeight
  }
  for(const t of themes)button(skin,t,()=>run('theme '+t.toLowerCase().replace('-','')))
- for(const c of ['neofetch','sudo apt update','fact','quote'])button(shortcuts,c,()=>run(c))
+ for(const c of ['whoami','man nahal','cat facts.txt','clear'])button(shortcuts,c,()=>run(c))
  let saved
  try{saved=localStorage.getItem('nahal.theme')}catch{}
  theme(themes.includes(saved)?saved.toLowerCase():'lofi')

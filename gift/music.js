@@ -53,12 +53,12 @@ const anubis=(()=>{
  song.onended=()=>{
  if(deck?.song!==song||!playing)return
  if(off){playing=false;update();return}
- start(auto||repeat?index:index+1)
+ start(index+1)
  }
  song.ontimeupdate=song.onloadedmetadata=update
  }
  const d=deck
- d.song.loop=!off&&(auto||repeat)
+ d.song.loop=!off&&repeat
  playing=true;fade(d,1)
  d.song.play().catch(e=>{
  if(deck!==d||e.name==='AbortError')return
@@ -75,11 +75,13 @@ const anubis=(()=>{
  const n=off?5:scene
  if(playing&&n!==index)start(n)
  else if(!playing){if(index!==n){retire(deck);deck=null}index=n}
- if(deck)deck.song.loop=!off&&(auto||repeat)
+ if(deck)deck.song.loop=!off&&repeat
  update()
  }
  function sceneChange(id){
- scene=({1:1,8:2,10:3,11:4})[id]||0
+ const nextScene=({1:1,8:2,10:3,11:4})[id]||0
+ if(scene===nextScene)return
+ scene=nextScene
  if(auto&&!off)follow()
  }
  let restore=false,manual=0
@@ -96,7 +98,7 @@ const anubis=(()=>{
  select.onchange=()=>choose(Number(select.value))
  const [prev,play,next,mode,loop]=ui.querySelectorAll('button')
  prev.onclick=()=>choose(index-1);next.onclick=()=>choose(index+1);play.onclick=toggle
- mode.onclick=()=>{auto=!auto;if(auto)follow();else{if(deck)deck.song.loop=repeat;update()}}
+ mode.onclick=()=>{auto=!auto;if(auto){repeat=false;follow()}else{if(deck)deck.song.loop=repeat;update()}}
  loop.onclick=()=>{auto=false;repeat=!repeat;if(deck)deck.song.loop=repeat;update()}
  const [seek,vol]=ui.querySelectorAll('input')
  vol.value=volume*100

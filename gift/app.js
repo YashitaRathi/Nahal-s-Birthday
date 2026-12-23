@@ -1,23 +1,7 @@
-const $=s=>document.querySelector(s), panel=$('section'),sky=$('canvas'),ctx=sky.getContext('2d')
-function paint(){
- const w=sky.width=Math.ceil(innerWidth/3),h=sky.height=Math.ceil(innerHeight/3)
- for(let i=0;i<w*h/200;i++){
- let x=Math.random()*w,y=Math.random()*h
- ctx.fillStyle=['#a7bbd2','#f6c1d6','#d5c9e9'][i%3]
- ctx.fillRect(x,y,1,1)
- if(i%10===0){ctx.fillRect(x-1,y,3,1);ctx.fillRect(x,y-1,1,3)}
- }
- ;['#6e86a9','#26364a','#10151c'].forEach((color,i)=>{
- ctx.fillStyle=color
- for(let x=0;x<w;x+=3)ctx.fillRect(x,h*(.81+i*.075)+9*Math.sin(x/28+i)+4*Math.cos(x/9+i),3,h)
- })
-}
-onresize=paint;paint()
-function tick(){$('time').textContent=new Date().toTimeString().slice(0,5)}
-tick();setInterval(tick,10000)
+function render(id,panel){
+const $=s=>s==="output"?document.querySelector(s):panel.querySelector(s.replace(/^section /,""))
 let notes=[{name:'Sample 01',message:'I hope we’re still laughing about the same ridiculous jokes when we’re 80.'},{name:'Sample 02',message:'Nahal, save me a slice. The one with the most frosting. ♥'}],facts=['Your party starts at 8 PM IST on 23 December 2026.','Your invitation has a secret cat terminal.'],live=false
-function home(){panel.innerHTML='<small>✦　PLAYER ONE　✦</small><img src=cake.svg alt="Pixel birthday cake"><h1>Happy birthday, Nahal!</h1><button onclick="mail()">Open your letters　→</button>'}
-$('#home').onclick=home
+function home(){panel.innerHTML='<small>✦　PLAYER ONE　✦</small><img src=cake.svg alt="Pixel birthday cake"><h1>Happy birthday, Nahal!</h1><button onclick="launch(1)">Open your letters　→</button>'}
 function mail(i=0){
  if(!notes.length){panel.textContent='Your mailbox is empty for now.';return}
  earn(0)
@@ -31,7 +15,7 @@ function terminal(){
  panel.innerHTML='<pre></pre><form><input aria-label="Command" placeholder="$ type a command" autocomplete=off></form><br><button>fact</button> <button>party</button> <button>love</button>'
  let i=0
  function run(c){
- if(c==="meow"){earn(4);secret();return}
+ if(c==="meow"){earn(4);launch(7,true);return}
  let result=c==='fact'?facts[i++%facts.length]:c==='party'?'Discord • 23 Dec • 8 PM IST':c==='love'?'♥ You’re the reason everyone showed up.':c==='clear'?'':'Try fact, party, love or clear.'
  $('pre').textContent='nahal@birthday:~ $ '+c+'\n\n'+result
  }
@@ -48,7 +32,7 @@ function game(){
  b.textContent=symbol
  if(!first){first=b;return}
  $('#count').textContent=++moves
- if(first.textContent===symbol){first.style.background=b.style.background='#a7c7b6';first=null;if(++pairs===6)earn(1);if(pairs===6)panel.innerHTML='<h1>You win!</h1><p>Six pairs in '+moves+' moves.</p><button onclick="wish()">Make a wish</button> <button onclick="game()">Replay</button>'}
+ if(first.textContent===symbol){first.style.background=b.style.background='#a7c7b6';first=null;if(++pairs===6)earn(1);if(pairs===6)panel.innerHTML='<h1>You win!</h1><p>Six pairs in '+moves+' moves.</p><button onclick="launch(3)">Make a wish</button> <button onclick="launch(2,true)">Replay</button>'}
  else{busy=true;setTimeout(()=>{first.textContent=b.textContent='?';first=null;busy=false},700)}
  }
  }
@@ -61,8 +45,6 @@ function wish(){
  for(let i=0;i<60;i++){let star=document.createElement('b');star.textContent='✦';star.style='position:fixed;pointer-events:none;left:'+Math.random()*100+'%;bottom:0';document.body.append(star);star.animate([{transform:'translateY(0)'},{transform:'translateY(-100vh)',opacity:0}],1200+Math.random()*1800).onfinish=()=>star.remove()}
  }
 }
-;[mail,game,terminal,wish].forEach((fn,i)=>{let b=document.createElement('button');b.textContent=['✉ Letters','◆ Match','>_ Terminal','✦ Wish'][i];b.onclick=()=>fn();$('nav').append(b)})
-home()
 let lines=['“One last game.” — three games ago','“I’m on my way.” — still looking for socks','“Can you hear me?” — on mute']
 const badges=[
  ['Inbox zero effort','Open a birthday letter.'],
@@ -71,7 +53,7 @@ const badges=[
  ['Out of context','Read through the quote collection.'],
  ['Root access, courtesy of a cat','Crack the secret folder.']
 ]
-let timer
+ 
 function key(){return live?'nahal.earned':'demo.earned'}
 const unlocked=new Set()
 function has(i){
@@ -83,8 +65,8 @@ function earn(i){
  unlocked.add(key()+i)
  try{localStorage.setItem(key()+i,'1')}catch{}
  $('output').textContent='★ Unlocked · '+badges[i][0]
- clearTimeout(timer)
- timer=setTimeout(()=>$('output').textContent='',2500)
+ clearTimeout(window.badgeTimer)
+ window.badgeTimer=setTimeout(()=>$('output').textContent='',2500)
 }
 function awards(){
  panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 5</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
@@ -100,7 +82,7 @@ function quotes(i=0){
 function secret(){
  if(has(4)){
  panel.innerHTML='<small>♥　SECRET FOLDER　/　NAHAL ONLY</small><h2>birthday_cheats.txt</h2><pre>+1   extra slice of cake\n+99  vetoes on embarrassing photos\n∞    “it’s my birthday” excuses</pre><button>Open one_more_thing.txt</button>'
- $('section button').onclick=()=>{panel.innerHTML='<small>one_more_thing.txt</small><blockquote>Even on the days when there’s no cake, no countdown and no party, I’m glad you’re here, Nahal. ♥</blockquote><button onclick="secret()">← Folder</button>'}
+ $('section button').onclick=()=>{panel.innerHTML='<small>one_more_thing.txt</small><blockquote>Even on the days when there’s no cake, no countdown and no party, I’m glad you’re here, Nahal. ♥</blockquote><button onclick="launch(7,true)">← Folder</button>'}
  return
  }
  panel.innerHTML='<small>SECRET FOLDER　/　LOCKED</small><pre class="cat"> /\\_/\\\n( o.o )\n > ^ <</pre><p>The guard only speaks cat.<br>What sound does a cat make?</p><form><input aria-label="Cat password" placeholder="Four letters…" autocomplete="off"><button>Unlock</button></form><p role="alert"></p>'
@@ -110,4 +92,5 @@ function secret(){
  else $('[role=alert]').textContent='Hint: m _ _ w'
  }
 }
-document.querySelector('footer').textContent='Preview • Sample letters and quotes'
+;[home,mail,game,wish,terminal,quotes,awards,secret][id]()
+}

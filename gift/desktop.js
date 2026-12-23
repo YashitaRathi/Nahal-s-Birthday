@@ -108,28 +108,49 @@ function showCollection(data){
  if(panel)render(i,panel)
  }
 }
+function giftStatus(message){
+ window.giftMessage=message
+ for(const i of [0,1,4,5]){
+ const panel=q('#win'+i+' section')
+ if(panel)render(i,panel)
+ }
+}
 if(location.hash==='#draft'){
  const draft=localStorage.getItem(draftKey)
  if(draft)showCollection(cleanContent(JSON.parse(draft)))
- q('#unlock').textContent='Local draft · Exit preview'
- q('#unlock').onclick=()=>location.assign('./?v=4')
+ giftStatus('Local draft preview')
+ q('#unlock').textContent='Exit preview'
+ q('#unlock').onclick=()=>location.replace('./?v=6')
 }else{
- let api
+ let api,busy=false
  async function unlockGift(){
+ if(busy)return
+ busy=true
  toggle(false)
+ if(!window.collection)giftStatus('Loading your gift…')
  try{
  api??=await connectGift()
  const data=await api.read()
- if(!data){alert('No collection has been published yet.');return}
- showCollection(data);localStorage.setItem('birthday.reader','yes')
+ if(!data){
+ window.collection=null
+ giftStatus('No gift published yet. Try Start → Refresh gift.')
+ q('#unlock').textContent='Refresh gift'
+ return
+ }
+ showCollection(data)
+ giftStatus('♥ Published gift · '+data.letters.length+' letters')
  q('#unlock').textContent='♥　Refresh gift'
  }catch(e){
- if(e.code==='permission-denied'&&api)prompt('Ask the host to approve this browser ID, then choose Unlock gift again.',api.uid)
- else alert('Could not load the gift. Check the connection and retry.')
- }
+ window.collection=null
+ q('#unlock').textContent='♥　Unlock gift'
+ giftStatus(e.code==='permission-denied'&&api
+ ?'Ask the host to approve this browser ID, then choose Start → Unlock gift. '+api.uid
+ :'Could not load your gift. Try Start → Unlock gift. '+(e.code||''))
+ }finally{busy=false}
  }
  q('#unlock').onclick=unlockGift
- if(localStorage.getItem('birthday.reader'))unlockGift()
+ window.addEventListener('storage',e=>{if(e.key==='gift.publishedAt')unlockGift()})
+ unlockGift()
 }
 
 function bootDesktop(){

@@ -1,8 +1,12 @@
 function render(id,panel){
 const $=s=>s==="output"?document.querySelector(s):panel.querySelector(s.replace(/^section /,""))
-let notes=[{name:'Sample 01',message:'I hope we’re still laughing about the same ridiculous jokes when we’re 80.'},{name:'Sample 02',message:'Nahal, save me a slice. The one with the most frosting. ♥'}],facts=['Your party starts at 8 PM IST on 23 December 2026.','Your invitation has a secret cat terminal.'],live=false
+if([1,4,5].includes(id)&&!window.collection){
+ panel.textContent=window.giftMessage||'Loading your gift…'
+ return
+}
+let notes=[],facts=[],live=false
 if(window.collection){live=true;facts=collection.facts.length?collection.facts:["No facts saved yet."];notes=collection.letters.map(s=>({name:s.split("|")[0].trim(),message:s.slice(s.indexOf("|")+1).trim()}))}
-function home(){panel.innerHTML='<small>✦　PLAYER ONE　✦</small><img src=cake.svg alt="Pixel birthday cake"><h1>Happy birthday, Nahal!</h1><button onclick="launch(1)">Open your letters　→</button>'}
+function home(){panel.innerHTML='<small>✦　PLAYER ONE　✦</small><img src=cake.svg alt="Pixel birthday cake"><h1>Happy birthday, Nahal!</h1><button onclick="launch(1)">Open your letters　→</button><div class=giftInfo></div>';$('.giftInfo').textContent=window.giftMessage||'Loading your gift…'}
 function mail(i=0){
  if(!notes.length){panel.textContent='Your mailbox is empty for now.';return}
  earn(0)
@@ -54,7 +58,7 @@ function wish(){
  for(let i=0;i<60;i++){let star=document.createElement('b');star.textContent='✦';star.style='position:fixed;pointer-events:none;left:'+Math.random()*100+'%;bottom:0';document.body.append(star);star.animate([{transform:'translateY(0)'},{transform:'translateY(-100vh)',opacity:0}],1200+Math.random()*1800).onfinish=()=>star.remove()}
  }
 }
-let lines=['“One last game.” — three games ago','“I’m on my way.” — still looking for socks','“Can you hear me?” — on mute']
+let lines=[]
 if(live)lines=collection.quotes
 const badges=[
  ['Inbox zero effort','Open a birthday letter.'],

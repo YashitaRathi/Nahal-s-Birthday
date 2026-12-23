@@ -1,5 +1,5 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Anubis.exe']
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Anubis.exe']
 const icon=i=>i===12?'<img alt="" src="record.svg">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
@@ -38,6 +38,7 @@ function place(w,x,y){
  w.style.top=Math.max(0,Math.min(y,desk.clientHeight-w.offsetHeight))+'px'
 }
 function launch(i,reset=false){
+ if(!names[i])return
  toggle(false);beep()
  let w=q('#win'+i)
  if(w){

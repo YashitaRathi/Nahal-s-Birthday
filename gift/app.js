@@ -29,7 +29,6 @@ function terminal(){
  panel.innerHTML='<pre></pre><form><input aria-label="Command" placeholder="$ type a command" autocomplete=off></form><br><button>fact</button> <button>party</button> <button>love</button>'
  let i=0
  function run(c){
- if(c==="meow"){earn(4);launch(7,true);return}
  let result=c==='fact'?facts[i++%facts.length]:c==='party'?'Discord • 23 Dec • 8 PM IST':c==='love'?'♥ You’re the reason everyone showed up.':c==='clear'?'':'Try fact, party, love or clear.'
  $('pre').textContent='nahal@birthday:~ $ '+c+'\n\n'+result
  }
@@ -66,7 +65,7 @@ const badges=[
  ['RAM upgrade','Match all six pairs.'],
  ['Cloud storage','Send a wish to the stars.'],
  ['Out of context','Read through the quote collection.'],
- ['Root access, courtesy of a cat','Crack the secret folder.'],
+ , // Retired badge 4. Preserve saved IDs.
  ['Birthday detective','Unlock the two secret files.'],['Tech support','Clear twelve birthday errors.'],
  ['All hail COMAC','Land ten COMAC jets.'],['Frequent flyer','Discover all three Gate 23 endings.']
 ]
@@ -86,7 +85,7 @@ function earn(i){
  window.badgeTimer=setTimeout(()=>$('output').textContent='',2500)
 }
 function awards(){
- panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 9</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
+ panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 8</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
 }
 function quotes(i=0){
  if(!lines.length){panel.textContent='No quotes saved yet.';return}
@@ -96,22 +95,9 @@ function quotes(i=0){
  panel.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>quotes((i+lines.length+(j?1:-1))%lines.length))
  if(i===lines.length-1)earn(3)
 }
-function secret(){
- if(has(4)){
- panel.innerHTML='<small>♥　SECRET FOLDER　/　NAHAL ONLY</small><h2>birthday_cheats.txt</h2><pre>+1   extra slice of cake\n+99  vetoes on embarrassing photos\n∞    “it’s my birthday” excuses</pre><button>Open one_more_thing.txt</button>'
- $('section button').onclick=()=>{panel.innerHTML='<small>one_more_thing.txt</small><blockquote>Even on the days when there’s no cake, no countdown and no party, I’m glad you’re here, Nahal. ♥</blockquote><button onclick="launch(7,true)">← Folder</button>'}
- return
- }
- panel.innerHTML='<small>SECRET FOLDER　/　LOCKED</small><pre class="cat"> /\\_/\\\n( o.o )\n > ^ <</pre><p>The guard only speaks cat.<br>What sound does a cat make?</p><form><input aria-label="Cat password" placeholder="Four letters…" autocomplete="off"><button>Unlock</button></form><p role="alert"></p>'
- $('form').onsubmit=e=>{
- e.preventDefault()
- if($('input').value.trim().toLowerCase()==='meow'){earn(4);secret()}
- else $('[role=alert]').textContent='Hint: m _ _ w'
- }
-}
 if(id===8)return hack(panel,earn,has)
 if(id===9)return arcade(panel,earn)
 if(id===10)return catchJets(panel,earn)
 if(id===11)return gate23(panel,earn)
-;[home,mail,game,wish,terminal,quotes,awards,secret][id]()
+;[home,mail,game,wish,terminal,quotes,awards][id]()
 }

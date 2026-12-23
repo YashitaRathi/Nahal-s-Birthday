@@ -1,17 +1,17 @@
 function hack(panel,earn,has){
  const stages=[
- ['Identify the user','/home/nahal/secret/','Whose home folder is this?','nahal','Use the name between the slashes after home.'],
- ['Restore the launch date','boot.log  •  23 DEC','Enter day and month as DDMM.','2312','December is month 12.'],
- ['Recover the file key','Candle.log   Archive.zip   Kernel.sys   Echo.txt','Join the first letter of each filename.','cake','It usually comes with candles.']
+ ['Find your location','nahal@linux:~$ ___\n/home/nahal','Which command prints the full path of your current directory?',['pwd'],'Use the initials of print working directory.'],
+ ['Look around','nahal@linux:~$ ___\nMusic/   Documents/   secret/','Which two-letter command lists the files and folders here?',['ls'],'Take the first and third letters of list.'],
+ ['Enter the secret folder','nahal@linux:~$ ___\nnahal@linux:~/secret$','What command moves you into the secret directory?',['cd secret','cd secret/','cd ./secret','cd ./secret/','cd ~/secret','cd ~/secret/','cd /home/nahal/secret','cd /home/nahal/secret/'],'Use the initials of change directory, a space, then the folder name.']
  ]
  const get=s=>panel.querySelector(s)
  function puzzle(i){
  const [title,log,question,answer,hint]=stages[i]
- panel.innerHTML='<small>HACK YOURSELF　 /　0'+(i+1)+' OF 03</small><h2>'+title+'</h2><pre>nahal@linux:~ $ inspect\n'+log+'</pre><p>'+question+'</p><form><input aria-label="Answer" autocomplete="off" placeholder="$ enter answer" required><button>Enter ↵</button> <button type="button">Hint</button></form><div role="status"></div>'
+ panel.innerHTML='<small>HACK YOURSELF　 /　0'+(i+1)+' OF 03</small><h2>'+title+'</h2><pre>'+log+'</pre><p>'+question+'</p><form><input aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="$ enter command" required><button>Enter ↵</button> <button type="button">Hint</button></form><div role="status"></div>'
  get('button[type]').onclick=()=>get('[role]').textContent=hint
  get('form').onsubmit=e=>{
  e.preventDefault()
- if(get('input').value.trim().toLowerCase()!==answer){get('[role]').textContent='Access denied. Try again or use Hint.';get('input').select();return}
+ if(!answer.includes(get('input').value.trim().replace(/\s+/g,' '))){get('[role]').textContent='Try lowercase commands or use Hint.';get('input').select();return}
  beep()
  if(i<2)return puzzle(i+1)
  earn(5);gallery(0)

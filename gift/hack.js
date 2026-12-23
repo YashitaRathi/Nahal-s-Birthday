@@ -20,16 +20,39 @@ function hack(panel,earn,has){
  'At most how many CPU-seconds can this child use over 20 seconds aligned to both periods? Assume no bursts or quota carryover.',
  [String(quota/5000)],'Compare both quota-to-period ratios with the allowed CPU count. The tightest ceiling wins.']
  ]
+ const extraHints=[
+ 'After 2>&3, stderr still points to the terminal. The final 3>&1 sends descriptor 3 to the same file as stdout. Group the letters in execution order.',
+ 'Start with the rightmost nonzero status. Then list each command’s status left to right, including the zero from true.',
+ 'The middle digit of 0640 is 4. Intersect that read-only mask with rwx, using a dash for each missing permission.',
+ 'Both names share inode 721. Divide '+blocks+' by two for KiB. Once the last handle closes, no allocation remains pinned.',
+ 'The child allows 3.6 CPUs and the CPU set allows 4. The parent is tighter. Divide '+quota+' by 100000, then multiply by 20.'
+ ]
  const get=s=>panel.querySelector(s)
  function puzzle(i){
  const [title,log,question,answer,hint]=stages[i]
- panel.innerHTML='<small>EXPERT　 /　0'+(i+1)+' OF 05</small><h2>'+title+'</h2><pre></pre><p>'+question+'</p><form><input aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="$ answer" required><button>Enter ↵</button> <button type="button">Hint</button></form><div role="status"></div>'
+ panel.innerHTML='<small>EXPERT　 /　0'+(i+1)+' OF 05</small><h2>'+title+'</h2><pre></pre><p>'+question+'</p><form><input aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="$ answer" required><button>Enter ↵</button> <button type="button">Hint 1</button> <button type="button" hidden>Hint 2</button></form><div role="status"></div>'
  get('pre').textContent=log
  panel.scrollTop=0
- get('button[type]').onclick=()=>get('[role]').textContent=hint
+ let misses=0
+ const [first,second]=panel.querySelectorAll('button[type]')
+ function show(text){
+ get('[role]').textContent=text
+ get('[role]').scrollIntoView({block:'nearest'})
+ }
+ first.onclick=()=>show(hint)
+ second.onclick=()=>show('Hint 2 · '+extraHints[i])
  get('form').onsubmit=e=>{
  e.preventDefault()
- if(!answer.includes(get('input').value.trim().replace(/\s+/g,' '))){get('[role]').textContent='Check your result and the answer format.';get('input').select();return}
+ const value=get('input').value.trim().replace(/\s+/g,' ')
+ if(!value)return
+ if(!answer.includes(value)){
+ get('input').select()
+ if(++misses>=3){
+ second.hidden=false
+ second.click()
+ }else show('Try again. Hint 2 unlocks after '+(3-misses)+' more '+(misses===1?'misses.':'miss.'))
+ return
+ }
  beep()
  if(i<stages.length-1)return puzzle(i+1)
  earn(5);localStorage.setItem('linuxExpert.v1','yes');gallery(0)

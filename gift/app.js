@@ -1,4 +1,5 @@
 function render(id,panel){
+if(id===12)return anubis.open(panel)
 const $=s=>s==="output"?document.querySelector(s):panel.querySelector(s.replace(/^section /,""))
 if([1,4,5].includes(id)&&!window.collection){
  panel.textContent=window.giftMessage||'Loading your gift…'

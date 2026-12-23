@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Hack Yourself','Fix the Computer','COMAC Catch','Gate 23']
-const icon=i=>i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Anubis.exe']
+const icon=i=>i===12?'<img alt="" src="record.svg">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
  if(!on)return
@@ -11,7 +11,7 @@ function beep(){
  volume.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.14)
  tone.start();tone.stop(audio.currentTime+.15)
 }
-q('#sound').onclick=e=>{on=!on;e.target.textContent=on?'♫ ✓':'♫ ×';beep()}
+q('#sound').onclick=()=>anubis.toggle()
 function toggle(show){
  menu.hidden=!show;start.setAttribute('aria-expanded',show)
  if(show){search.value='';search.oninput();search.focus()}
@@ -26,7 +26,9 @@ function button(parent,label,action){
  const b=document.createElement('button');b.innerHTML=label;b.onclick=action;parent.append(b);return b
 }
 names.forEach((name,i)=>['#icons','#list'].forEach(s=>button(q(s),icon(i)+name,()=>launch(i))))
+q("#icons").insertBefore(q("#icons").lastChild,q("#icons").children[2])
 function focusWin(w){
+ if(w?.id!=='win12')anubis.scene(Number(w?.id.slice(3)||0))
  q('.active')?.classList.remove('active');q('.current')?.classList.remove('current')
  if(!w)return
  w.hidden=false;w.style.zIndex=++layer;w.classList.add('active');w.task.classList.add('current')
@@ -46,13 +48,14 @@ function launch(i,reset=false){
  w.innerHTML='<div class="bar">'+icon(i)+'<span>'+names[i]+' — Nahal OS</span></div><section></section>'
  desk.append(w)
  const bar=w.firstChild
- const minimize=()=>{w.hidden=true;focusWin()}
+ const reveal=()=>focusWin([...desk.querySelectorAll('article:not([hidden])')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0])
+ const minimize=()=>{w.hidden=true;reveal()}
  const maximize=()=>w.classList.toggle('max')
- const close=()=>{w.task.remove();w.remove()}
+ const close=()=>{w.task.remove();w.remove();reveal()}
  for(const [glyph,name,fn] of [['−','Minimize',minimize],['□','Maximize',maximize],['×','Close',close]])button(bar,glyph,fn).ariaLabel=name
  w.task=button(q('#tasks'),icon(i)+'<span> '+names[i]+'</span>',()=>w.classList.contains('active')?minimize():launch(i))
  w.task.title=names[i];w.task.ariaLabel=names[i]
- w.onpointerdown=()=>focusWin(w)
+ w.onpointerdown=e=>{if(!e.target.closest('.bar button'))focusWin(w)}
  bar.ondblclick=e=>{if(!e.target.closest('button'))maximize()}
  bar.onpointerdown=e=>{
  if(e.target.closest('button')||w.classList.contains('max'))return
@@ -173,6 +176,10 @@ bootDesktop()
 
 const off=q('#off'),power=q('#power'),farewell=q('#farewell')
 q('#shutdown').onclick=()=>{
+ anubis.shutdown(true)
+ const quiet=q("#quiet")
+ quiet.hidden=q("#sound").textContent!=="♫ Ⅱ"
+ quiet.onclick=()=>{anubis.silence();quiet.hidden=true}
  toggle(false)
  for(const control of document.querySelectorAll('.hud button')){
  if(control.textContent==='Pause')control.click()
@@ -188,7 +195,7 @@ q('#shutdown').onclick=()=>{
  log.textContent=lines.join('\n')
  farewell.hidden=false
  power.textContent='⏻  Power on'
- power.onclick=()=>{off.close();bootDesktop()}
+ power.onclick=()=>{off.close();anubis.shutdown(false);bootDesktop()}
  }
  function next(){
  if(step===lines.length)return finish()
@@ -200,3 +207,4 @@ q('#shutdown').onclick=()=>{
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish()
  else next()
 }
+q('#effects').onclick=e=>{on=!on;e.target.textContent=on?'♪　Effects on':'♪　Effects off';beep()}

@@ -172,3 +172,22 @@ output{z-index:1000000}
 }
 @keyframes goodnight{from{opacity:0;transform:translateY(10px)}}
 @keyframes heartbeat{to{transform:scale(1.12)}}
+.player{padding:14px 5%;background:linear-gradient(130deg,#26364a,#10151c)}
+.album,.controls,.options,.bars,.options label{display:flex;align-items:center;justify-content:center;gap:8px}
+.album{text-align:left;justify-content:flex-start;gap:5%;margin-bottom:16px}
+.album img{width:26%;margin:0;image-rendering:auto}
+.album h2{font:700 clamp(19px,4vw,26px) var(--font-heading);margin:3px 0 5px}
+.bars{height:30px;align-items:end;justify-content:start;gap:3px}
+.bars i{background:#a7c7b6;width:4px;height:3px}
+.bars i:nth-child(3n){background:#f6c1d6}
+.player select{width:100%;background:#26364a;color:#f3eff2;font:14px var(--font-mono);padding:7px;border:1px solid #6e86a9}
+.player input{padding:0;accent-color:#f6c1d6;cursor:pointer;margin:0}
+.player .seek{margin-top:12px}
+.times{font-size:12px;margin:0 0 10px}
+.options{margin-top:12px}
+.options button{padding:7px 10px;white-space:nowrap;background:#a7c7b6;font-size:18px}
+.options label{font:18px var(--font-pixel);min-width:0;max-width:42%}
+.options input{min-width:0}
+@media(prefers-reduced-motion:no-preference){.spinning .album img{animation:spin 6s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:751px){#icons{grid-template-columns:repeat(2,96px);gap:4px}#icons img{width:clamp(32px,5.6vh,48px)}}

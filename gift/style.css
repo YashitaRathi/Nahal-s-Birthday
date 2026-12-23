@@ -261,3 +261,11 @@ output{z-index:1000000}
 @keyframes liftCakeKnife{from{opacity:0;transform:translate(141px,25px) rotate(-15deg)}to{transform:translate(113px,65px) rotate(-32deg)}}
 @keyframes sliceCake{0%,75%{opacity:1}to{opacity:0;transform:translate(102px,89px) rotate(-45deg)}}
 .cocoa:not([data-phase="3"]) .slice{opacity:0}
+.cookLogin{max-width:390px;margin:auto;padding:10px;background:#10151c;border:1px solid #6e86a9}
+.cookLogin>div{display:flex;align-items:end;gap:6px}
+.cookLogin>div+div{margin-top:8px}
+.cookLogin label{min-width:0;flex:1;text-align:left;color:#f4d8e5;font:18px var(--font-pixel)}
+.cookLogin input{display:block;padding:5px 1px;font:16px monospace;user-select:text;cursor:pointer;height:36px}
+.cookLogin button{padding:6px;font:18px var(--font-pixel);min-height:36px;background:#a7c7b6}
+#win10 .arcade:has(.cookLogin)>button{font-size:19px;padding:8px;margin:7px 2px 0}
+@media(max-width:400px){.cookLogin>div{flex-wrap:wrap}.cookLogin label{flex-basis:100%}.cookLogin button{flex:1}}

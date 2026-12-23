@@ -46,7 +46,47 @@ function catchJets(panel,earn){
  panel.innerHTML=icon(10)+'<h2>'+title+'</h2><p>'+desc+'</p><p>Tap a lane, drag or use ← → to move the runway.</p>'
  if(won){
   panel.lastChild.remove()
-  const gift=button(panel,"Open your gift ♡",()=>window.open("https://cozycookbook.duckdns.org/login","_blank","noopener,noreferrer"))
+  panel.firstChild.remove()
+  const card=document.createElement('div')
+  card.className='cookLogin'
+  panel.append(card)
+  for(const [name,value] of [['Username','Nabal'],['Password','TheBirthdayBoy']]){
+   const row=document.createElement('div')
+   card.append(row)
+   const label=document.createElement('label')
+   label.textContent=name
+   const field=document.createElement('input')
+   field.readOnly=true
+   field.value=value
+   field.type=name==='Password'?'password':'text'
+   label.append(field)
+   row.append(label)
+   if(name==='Password'){
+    const show=button(row,'Show',()=>{
+     field.type=field.type==='password'?'text':'password'
+     show.textContent=field.type==='password'?'Show':'Hide'
+    })
+   }
+   let timer
+   const copy=button(row,'Copy',async()=>{
+    clearTimeout(timer)
+    try{
+     await navigator.clipboard.writeText(value)
+     copy.textContent='Copied ✓'
+    }catch{
+     field.type='text'
+     if(name==='Password')label.nextElementSibling.textContent='Hide'
+     field.focus()
+     field.select()
+     copy.textContent='Copy manually'
+    }
+    timer=setTimeout(()=>copy.textContent='Copy',2200)
+   })
+   copy.setAttribute('aria-label','Copy '+name.toLowerCase())
+   copy.setAttribute('aria-live','polite')
+   field.onclick=()=>copy.click()
+  }
+  const gift=button(panel,"Open Cozy Cookbook ↗",()=>window.open("https://cozycookbook.duckdns.org/login","_blank","noopener,noreferrer"))
   gift.title="Cozy Cookbook · opens in a new tab"
   gift.after(" ")
  }

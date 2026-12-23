@@ -156,23 +156,32 @@ if(location.hash==='#draft'){
  unlockGift()
 }
 
-function bootDesktop(){
+function bootDesktop(login=false){
  const boot=q('#boot'),log=boot.querySelector('pre')
  const lines=['$ ./birthday.sh','[ OK ] Mounted /home/nahal','[ OK ] Started cake.service','[ OK ] Sender names hidden','[ OK ] Loaded birthday desktop','','Welcome back, Nahal ♥']
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(reduced&&!login)return
+ const enter=boot.querySelector('button')
+ enter.textContent=login?'Log in as Nahal  ♫':'Skip boot »'
  log.textContent=""
  boot.showModal()
  let step=0
  function print(){
- if(step===lines.length){boot.close();return}
+ if(step===lines.length){clearInterval(timer);if(!login)boot.close();return}
  log.textContent+=lines[step++]+'\n'
  }
- print()
- const timer=setInterval(print,390)
+ let timer
+ if(reduced)log.textContent=lines.join('\n')
+ else{print();timer=setInterval(print,390)}
  boot.onclose=()=>clearInterval(timer)
- boot.querySelector('button').onclick=()=>boot.close()
+ boot.oncancel=e=>{if(login)e.preventDefault()}
+ enter.onclick=()=>{
+ clearInterval(timer)
+ boot.close()
+ if(login)anubis.toggle()
+ }
 }
-bootDesktop()
+bootDesktop(true)
 
 const off=q('#off'),power=q('#power'),farewell=q('#farewell')
 q('#shutdown').onclick=()=>{

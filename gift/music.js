@@ -71,7 +71,7 @@ const radio=(()=>{
  function choose(n){start(n)}
  function open(panel){
  ui=panel;ui.className='player'
- ui.innerHTML='<div class="album"><img src="record.svg?v=19" alt=""><div><small></small><h2></h2><div class="bars"></div></div></div><select aria-label="Choose a track"></select><input class="seek" type="range" min="0" max="1000" aria-label="Seek"><div class="times"></div><div class="controls"><button aria-label="Previous track">◀</button><button class="play"></button><button aria-label="Next track">▶</button></div><div class="options"><button class="repeat" title="Repeat one or play through the album"></button><label>Vol <input type="range" min="0" max="100"></label></div>'
+ ui.innerHTML='<img class="cover" src="lofi.webp" alt="Girl in pink headphones beside a sleeping kitten and a pixel birthday cake"><div class="album"><img src="record.svg?v=19" alt=""><div><small></small><h2></h2><div class="bars"></div></div></div><select aria-label="Choose a track"></select><input class="seek" type="range" min="0" max="1000" aria-label="Seek"><div class="times"></div><div class="controls"><button aria-label="Previous track">◀</button><button class="play"></button><button aria-label="Next track">▶</button></div><div class="options"><button class="repeat" title="Repeat one or play through the album"></button><label>Vol <input type="range" min="0" max="100"></label></div>'
  const select=ui.querySelector('select')
  titles.forEach((s,i)=>select.add(new Option('0'+(i+1)+'　'+s,i)))
  select.onchange=()=>choose(Number(select.value))

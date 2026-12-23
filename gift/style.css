@@ -189,3 +189,7 @@ output{z-index:1000000}
 .options input{min-width:0}
 @media(prefers-reduced-motion:no-preference){.spinning .album img{animation:spin 6s linear infinite}}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+#win12{height:min(615px,96%)}
+.player>img.cover{display:block;width:100%;height:auto;max-height:235px;object-fit:cover;margin:0 auto 12px;image-rendering:auto}
+.player .album img{max-width:76px}

@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Hack Yourself','Fix the Computer']
-const icon=i=>i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Hack Yourself','Fix the Computer','COMAC Catch','Gate 23']
+const icon=i=>i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
  if(!on)return
@@ -62,7 +62,7 @@ function launch(i,reset=false){
  bar.onlostpointercapture=()=>bar.onpointermove=null
  }
  focusWin(w)
- const offset=(desk.querySelectorAll('article').length-1)%5*23
+ const offset=innerWidth<751?0:(desk.querySelectorAll('article').length-1)%5*23
  place(w,(desk.clientWidth-w.offsetWidth)/2+offset,innerWidth<751?desk.clientHeight-w.offsetHeight-5:(desk.clientHeight-w.offsetHeight)/2+offset)
  render(i,w.lastChild)
 }

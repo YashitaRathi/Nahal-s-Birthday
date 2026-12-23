@@ -58,19 +58,19 @@ const badges=[
  ['Out of context','Read through the quote collection.'],
  , // Retired badge 4. Preserve saved IDs.
  ['Birthday detective','Unlock the two secret files.'],['Tech support','Clear twelve birthday errors.'],
- ['All hail COMAC','Land ten COMAC jets.'],['Frequent flyer','Discover all three Gate 23 endings.'],['Time well wasted','Finish Once Upon a Time.exe.']
+ ['All hail COMAC','Land ten COMAC jets.'],['Calendar detective','Discover all five endings of The Day That Didn’t Exist.'],['Time well wasted','Finish Once Upon a Time.exe.']
 ]
  
 function key(){return live?'nahal.earned':'demo.earned'}
 const unlocked=new Set()
 function has(i){
- try{return localStorage.getItem(key()+(i===5?'hack':i))==='1'||unlocked.has(key()+(i===5?'hack':i))}
- catch{return unlocked.has(key()+(i===5?'hack':i))}
+ try{return localStorage.getItem(key()+(i===5?'hack':i===8?'december':i))==='1'||unlocked.has(key()+(i===5?'hack':i===8?'december':i))}
+ catch{return unlocked.has(key()+(i===5?'hack':i===8?'december':i))}
 }
 function earn(i){
  if(has(i))return
- unlocked.add(key()+(i===5?'hack':i))
- try{localStorage.setItem(key()+(i===5?'hack':i),'1')}catch{}
+ unlocked.add(key()+(i===5?'hack':i===8?'december':i))
+ try{localStorage.setItem(key()+(i===5?'hack':i===8?'december':i),'1')}catch{}
  $('output').textContent='★ Unlocked · '+badges[i][0]
  clearTimeout(window.badgeTimer)
  window.badgeTimer=setTimeout(()=>$('output').textContent='',2500)
@@ -89,7 +89,24 @@ function quotes(i=0){
 if(id===8)return hack(panel,earn,has)
 if(id===9)return arcade(panel,earn)
 if(id===10)return catchJets(panel,earn)
-if(id===11)return gate23(panel,earn)
+if(id===11)return openDecember(panel,earn)
 if(id===13)return onceStory(panel,earn)
 ;[home,mail,game,wish,,quotes,awards][id]()
+}
+
+function openDecember(panel,earn){
+ const frame=document.createElement('iframe')
+ const win=panel.parentElement
+ frame.title=names[11]
+ frame.src='december/index.html?v=33'
+ frame.onload=()=>{
+  const reader=frame.contentWindow
+  reader.document.addEventListener('pointerdown',()=>{
+   if(!menu.hidden)toggle(false)
+   if(!win.classList.contains('active'))focusWin(win)
+  })
+  reader.addEventListener('allEndings',()=>earn(8))
+  if(reader.allEndingsFound?.())earn(8)
+ }
+ panel.replaceChildren(frame)
 }

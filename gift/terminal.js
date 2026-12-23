@@ -12,7 +12,7 @@ function birthdayShell(panel){
   panel.dataset.theme=match
   for(const b of skin.querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===match)
   try{localStorage.setItem('nahal.theme',match)}catch{}
-  return {Ubuntu:'Ubuntu theme loaded.',Matrix:'01  Wake up, Nahal. Follow the white rabbit.',Outrun:'☀  Sunset loaded. Next exit, Gate 23.', 'Lo-fi':'☾  Headphones on. The kitten is asleep.'}[match]
+  return {Ubuntu:'Ubuntu theme loaded.',Matrix:'01  Wake up, Nahal. Follow the white rabbit.',Outrun:'☀  Sunset loaded. Next exit, The Usual Table.', 'Lo-fi':'☾  Headphones on. The kitten is asleep.'}[match]
  }
  function print(text,cls=''){
   const row=document.createElement('div')

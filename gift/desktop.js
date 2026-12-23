@@ -1,5 +1,5 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Lo-fi Radio','Once Upon a Time.exe']
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','The Day That Didn’t Exist','Lo-fi Radio','Once Upon a Time.exe']
 const icon=i=>i===13?'<img alt="" src="book.svg">':i===12?'<img alt="" src="record.svg?v=18">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
@@ -39,6 +39,8 @@ for(const selector of ["#icons","#list"]){
  steam.title="Steampunk flight game · steampunkgame.vercel.app (opens in a new tab)"
 }
 function focusWin(w){
+ const reader=q("#win11.active iframe")
+ if(reader&&reader.closest("article")!==w)reader.contentWindow.dispatchEvent(new Event("pauseReading"))
  q('.active')?.classList.remove('active');q('.current')?.classList.remove('current')
  if(!w)return
  const restoring=w.hidden

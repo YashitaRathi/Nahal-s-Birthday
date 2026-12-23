@@ -1,0 +1,456 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Day That Didn’t Exist</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff5ed;background:#151429;font:16px/1.45 system-ui}body:before{content:"";position:fixed;inset:0;background:linear-gradient(#20193566,transparent 42%,#110f24bf),url(sky.webp) center/cover;z-index:-1}button{font:inherit;color:inherit;cursor:pointer;background:#272340ed;border:1px solid #9385ab;border-radius:6px;padding:9px 14px}button:hover,button:focus-visible,.hot{background:#ffd1c2;color:#2c1934;border-color:#ffe7db}button:disabled{opacity:.4;cursor:default}main{width:min(960px,95%);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:3vh 0;gap:14px}header,footer,#faces,.row{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}header,#card,dialog{background:#19182eee;border:1px solid #e8c8da88;box-shadow:0 10px 40px #100c2344;border-radius:12px;padding:14px 20px}header,.meta,footer,small{font:14px/1.4 monospace}header{padding:10px 16px}#where,b{color:#ffcfba}#faces{justify-content:center;gap:10px;margin-top:auto}figure{margin:0;text-align:center;font:13px monospace;color:white;text-shadow:0 1px 3px #100b19}i{display:block;border-radius:9px;box-shadow:0 0 0 2px #241833;background-image:url(cast.webp);background-size:400% 200%;width:clamp(33px,8vw,70px);aspect-ratio:1;margin:0 auto 6px;image-rendering:pixelated}figure.lit i{box-shadow:0 0 0 3px #ffe5b3,0 0 24px #ff997e;transform:translateY(-6px)}figcaption{background:#201936dc;border-radius:4px;padding:3px}#card{padding:clamp(16px,3vw,29px);cursor:pointer}h1{font:normal clamp(38px,6vw,70px)/1.02 Georgia;margin:12px 0 17px;letter-spacing:-.035em}h2{font:32px Georgia}#text{font:clamp(19px,2.2vw,23px)/1.5 Georgia;min-height:4.5em;margin:12px 0}#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:8px}#options button{text-align:left}#options button:only-child{justify-self:end;text-align:center}footer{justify-content:center;font-size:13px}footer button{padding:9px 12px}#who{font:bold 19px monospace;letter-spacing:.04em}small{color:#c5d6f2}dialog{color:inherit;width:min(620px,94%);max-height:82vh;background:#1d1b33}dialog::backdrop{background:#0e0a22bb}dialog form{position:sticky;top:0;text-align:right}#notice{text-align:center;position:fixed;top:15%;left:50%;transform:translateX(-50%);background:#16172e;padding:10px;border-radius:6px;pointer-events:none}#notice:empty{display:none}[hidden]{display:none!important}
+@media(max-width:560px){main{padding:12px 0;gap:12px}header{font-size:12px;padding:9px}#faces{gap:4px}figure{font-size:10px}figcaption{padding:2px}footer{gap:4px}footer button{padding:9px 7px}#text{min-height:0}#options button{font-size:15px}#who{font-size:16px}small{font-size:12px}i{width:10vw}}
+body.cafe:before{background-image:linear-gradient(#211a3655,transparent 40%,#161426bb),var(--cafe)}
+#art{align-self:center;background:#241731e6;font:14px monospace}#drawing{width:min(96%,1280px);padding:8px}#drawing img{display:block;width:100%;margin-top:6px}#drawing:open{display:flex;flex-direction:column}#drawing form{align-self:end}#drawing.zoom img{width:1350px;max-width:none}#drawing button{margin-left:6px}
+@media(max-width:440px){main{gap:10px;padding:9px 0}footer{gap:4px;font-size:12px}footer button{padding:10px 5px}#faces{gap:3px}figcaption{font-size:clamp(8px,2.65vw,10px)}#options button{padding:8px}#card{padding:13px}#text{font-size:18px}}
+</style>
+<main><header><span id="clock"></span><span id="where"></span></header>
+<button id="art" hidden>⊕ Inspect Theresa’s drawing</button><div id="faces"></div>
+<section id="card"><div class="row"><b id="who"></b><small id="count"></small></div><div id="text"></div><div id="options"></div></section>
+<footer><button id="back">← Back</button><button id="log">History</button><button id="save">Save</button><button id="load">Load</button><button id="auto">Auto</button><button id="skip">Skip ▸</button><button id="home">Title</button></footer></main>
+<dialog><form method="dialog"><button>Close ×</button></form><div id="history"></div></dialog><div id="notice" role="status"></div>
+<dialog id="drawing"><form method="dialog"><button type="button" id="zoom">Zoom</button><button>Close ×</button></form><img alt="Seven different cups, a jet with pink bangs and a kitten beside a key" src="cafe.webp"></dialog>
+<script type="text/plain" id="script">@start|17:06 · Wednesday|# general
+0 The first thing I hear on my twenty-third birthday is a spoon hitting the floor. Twice. Which is odd, because mine is still in my hand.
+0 I take my headphones off. The flat is quiet. I put them back on. Someone is running a tap in my left ear.
+2 Quick. Everyone tell me what sound a microwave makes when it’s finished. Don’t look it up. There’s money riding on this.
+4 There is no money. He bet me one of my own sheep stickers.
+1 Leaving.
+2 Tahir, you’ve literally just joined.
+1 Heard enough.
+0 A little grey bar slides across the top of the chat. Tahir has left the voice channel. His icon stays right where it is, glowing green.
+0 On the other side of my desk a perfectly good evening is waiting for me. Tea. A new manga chapter. A model airliner with one slightly bent wing that I keep meaning to straighten.
+0 I have twenty minutes before the tea goes cold. I give the group three.
+3 Nahal!! Look what I found in my downloads. I’ve been looking for this little guy since October.
+7 Attachment • a very round orange kitten in a strawberry hat. One ear has escaped through a hole in the knitting.
+2 Before you say anything, I did ask about getting you a femboy for your birthday. Apparently the shop only sells the wig. How attached are you to the wig?
+5 Send me the link. I need a reference for a fringe.
+2 See? Theresa understands the value of my research.
+?What do you send?
+cat1|Put a heart on the kitten. Then zoom in.
+plane|Can I have a COMAC C919 instead?
+wig|What colours have you got?
+@cat1|17:09 · Wednesday|# general
+0 I zoom in until the kitten’s nose is the size of a dinner plate. There’s a blue rectangle reflected in one eye. A window? A monitor?
+3 Oh you noticed! That’s my screen. He’s a sticker I put on a picture of my desk. He was supposed to be sitting on the space bar.
+3 I made him too big and now it looks like he’s operating the computer. I can’t bring myself to fix it.
+7 A single paw rests on a key marked RETURN.
+>calendar
+@plane|17:09 · Wednesday|# general
+2 Do you want the plane in the wig or the wig on the plane? Actually give me ten minutes. Don’t go anywhere.
+5 Too late. Check the art channel.
+0 She’s drawn a remarkably accurate C919 with immaculate pink bangs. The cockpit windows are just visible beneath them.
+1 First time Nihal’s contributed anything to aviation.
+2 HOW ARE YOU STILL HERE?
+>calendar
+@wig|17:09 · Wednesday|# general
+2 Finally, a serious customer. We’ve got rose, electric blue and a colour the listing calls “unresolved lavender”.
+5 That last one. I’m drawing a femboy detective and I need him to look like he hasn’t solved a single case in his life.
+4 Just draw Nihal with a magnifying glass.
+2 I’m trying to run a business here.
+>calendar
+@calendar|17:12 · Wednesday|The windowsill
+0 Something taps against porcelain again. Two identical little clinks. A tap runs. And now I can hear someone turning a page.
+0 There’s a tab open behind the chat. The Windowsill. Our tiny shared calendar. We use it to find an evening when all seven of us can be online at once.
+0 In theory, anyway. In practice the last thing we managed to schedule was a discussion about when to schedule something.
+0 The middle of December is dotted with little drawings. A sheep on the 19th. A motherboard on the 22nd. A wonky little fir tree on the 24th.
+0 I count the squares a second time. Tuesday the 22nd goes straight into Thursday the 24th. Wednesday has fallen out.
+0 My phone says Wednesday. My system clock says Wednesday. The only place my birthday doesn’t exist is the one place everyone was supposed to remember it.
+0 Under the gap there’s a tiny set of headphones. I click.
+7 CALL ARCHIVE   /   23 DEC 2026   /   23:59     •     7 participants     •     00:23
+0 Six hours and forty-seven minutes from now, apparently, I’m going to spend twenty-three seconds in a call with all six of my friends.
+0 There’s a play button. A little triangle races across the waveform. Spoon. Water. Page. A chair squeaks, two keys click, somebody inhales, and then…
+0 My voice. Clear as anything, even through the cheap microphone I used to own.
+0 “Wait. Don’t start without me.”
+0 I hit pause so hard the space bar pops off at one end.
+?Who gets the screenshot first?
+kye|Kye. Include the clock and the audio settings.
+law|Savini. I’d like to report a missing Wednesday.
+nap|Nobody. Close the tab and read one chapter.
+@kye|17:23 · Wednesday|Direct messages · Kye
+6 Okay, first question. Is the space bar okay?
+0 I send a photo of the keyboard. Kye circles a tiny piece of wire in red and sends it back before I’ve even finished typing.
+6 Hook the stabilizer back in first. Both ends. Then push. Gently, Nahal. I saw what you did to that USB port.
+0 It clicks into place. I press it to check. My own voice tells me to wait again.
+6 Right. Your clock’s fine. If this were the CMOS battery we’d have a much less interesting evening. Can you play that clip through just the left channel?
+0 I slide the balance all the way over. The spoon is there. The tap is there. My voice is completely gone.
+6 Now the right.
+0 My voice comes back. Behind it is a tiny, high, almost musical whine. I know that noise. I spent six months trying to get rid of it.
+6 Your old graphics card. The one that sounded like a kettle when you opened a game menu. When did you replace it?
+0 August. Whatever this is, at least one person in the call from tomorrow is using hardware I sold four months ago.
+6 Tonight’s call. You’ve been staring at that calendar too long.
+>drawing
+@law|17:23 · Wednesday|Direct messages · Savini
+4 I’ll take the case on one condition. If Nihal sends you a picture of a sheep in a judge’s wig, forward it to me at once. I need it.
+0 I send the calendar, the call record and, because it seems relevant, a screenshot of Tahir remaining online after leaving.
+4 Excellent. What exactly does the calendar say? Read the little grey text under the month. Don’t tell me what you think it means.
+0 “Show days with a named event.” I’ve had that filter on since October. It hides the empty days so the whole month fits on my phone.
+4 Good. Now if a day had an event, but somebody took the name off it, what would you expect to see?
+0 I drag across the space between Tuesday and Thursday. A tiny empty text field lights up. There’s something in there after all.
+4 Save that screenshot. And stop calling the clip a recording. The label says archive. There’s a difference.
+0 A notification. Nihal has sent a sheep in a powdered wig, holding a bundle of hay like a gavel. I forward it.
+4 My fee has been paid in full. You can keep the lawyer.
+>drawing
+@nap|17:23 · Wednesday|Chapter 64
+0 I turn my phone face down and open my manga. A detective is explaining how the killer forged a timestamp. I close my manga.
+0 Fine. Different series. In this one a man has been reincarnated as a vending machine in a railway station. That feels safe.
+0 Three pages later I’ve forgotten the clock entirely. The vending machine has a surprisingly complicated relationship with the ticket barrier.
+0 When I finally reach for my tea I find the spoon balanced across the top of the mug. I lift it. It slips off and hits the desk.
+0 The noise is absolutely nothing like the one in the clip. Mine is a dull little thunk. The other one had a ring to it. A tiled floor, maybe.
+0 I try it on a saucer. Then the windowsill. Then I realise I’m crawling around on the floor of my room with a teaspoon while a perfectly good mystery waits on my computer.
+3 Are you busy? You’ve been typing for like ten minutes and the only thing you sent was a row of spaces.
+0 I put the space bar back on properly. There’s a little red dot next to the art channel.
+>drawing
+@drawing|18:04 · Wednesday|# art
+5 I need a second pair of eyes. Does the light in this make sense?
+0 Theresa has drawn a long wooden table under a window. Seven cups. A peach-coloured sky. A little plane banking towards the moon.
+0 I recognise my sheep mug immediately. It has the tiny chip in the handle that I always put my thumb over. I only ever showed them that mug once, on camera.
+0 My first thought is that I’d like to sit there. My second is that there’s no way the seven of us could have posed for this. We’ve never been in the same room.
+3 THERESA the little pink cup has the same strawberry as the cat’s hat. I’m going to cry. Can I use this as my wallpaper?
+5 Sure. Use the big version. The preview eats all the small details.
+6 Yashita, check the two manga spines on the left.
+3 WAIT. Is that the yaoi we stayed up reading? You even drew the little umbrella from volume two!!
+6 Yeah. Still think the guy at the bus stop deserved better.
+5 He did. Anyway. The light?
+?Inspect the full-size illustration.
+shadows|Follow the shadows under the mugs.
+chair|Look under the empty chair at the end.
+sky|Check the plane against the window.
+@shadows|18:08 · Wednesday|Theresa’s illustration
+0 My mug throws a shadow to the left. The glass beside it glows pink. At the far end, a little cup full of clouds casts a shadow in the opposite direction.
+5 Good. You saw it. I tried making them all face the same way and it stopped looking like us.
+0 Seven cups. Different light sources. Seven separate desks, each with its own window or lamp.
+5 Exactly. You try putting six people’s terrible desk lamps and one RGB tower in a single picture.
+>court
+@chair|18:08 · Wednesday|Theresa’s illustration
+0 A patch of light catches my eye. Two little orange paws curl over the edge of a cardboard box.
+7 On the floor, just out of reach, a silver key glints in the light.
+5 He’s there because Yashita sent me thirty-seven cat pictures to choose from. He was number two. I looked at all thirty-seven anyway.
+0 I save a crop of the paw. For investigative purposes.
+>court
+@sky|18:08 · Wednesday|Theresa’s illustration
+0 I zoom in on the engines. There’s a little tuft of pink hair over the cockpit. How long has this particular crime against aviation been in development?
+5 About forty minutes. I was going to draw a normal plane but then I remembered who the audience was.
+0 Behind the wing I see a sliver of moon. The same moon is on the last mug, except there the sky has already gone dark.
+5 Different windows. I painted what that person could see. Going to be honest, I was hoping you’d be distracted by the plane.
+>court
+@court|19:16 · Wednesday|Voice · General
+0 By the time I get back from dinner, Savini has renamed the voice channel “Small Claims Court”. Her profile picture is a sheep with a powdered wig.
+4 We’re here to establish who put Nahal in a call that hasn’t happened yet. Nihal, please unmute yourself.
+2 I’ve been talking for four minutes.
+1 Best four minutes of the week.
+2 Aren’t you leaving?
+1 In a minute.
+4 For the record, have you ever heard this sound?
+0 I share the first two seconds. Clink. Clink. Nihal makes a noise that suggests he’s just sat down on something sharp.
+2 Okay. Suppose a person wanted to make a noise like a fancy restaurant. Would you, personally, use a fork or a spoon? Because a fork has all those little…
+4 I’m going to stop you at “a person”. Was the person you?
+2 The restaurant is entirely fictional and I have been advised by my lawyer to say nothing further.
+4 I’m the only lawyer here and I’ve been advising you to do that for years.
+0 Tahir’s microphone lights up. There’s a very familiar scrape of wood against tile.
+1 Leaving.
+0 His icon fades. A chair squeaks again in the clip. Same scrape. Same tiny hitch halfway through.
+0 I open our old messages and search for “chair”. It takes a while. Apparently we had a forty-minute argument about whether a stool counts.
+1 Check your DMs.
+>dm
+@dm|19:24 · Wednesday|Direct messages · Tahir
+1 September 8. 1:12 AM. Sent you something.
+0 The file is called leaving_final_FINAL.wav. It’s four seconds of chair noises followed by Tahir very quietly saying “ow”.
+0 Right below it is a message from me. “Can you do one without the ow?”
+1 You made me do nine takes.
+0 I scroll up. A picture of my old GPU. A screenshot of a little green waveform. A list in a text file. And a request I’d completely forgotten making.
+0 “Send me ten seconds of what your room sounds like when nobody’s talking. I want to try something.”
+0 I’d been reading with a café ambience video on. Every eight minutes a woman in the background laughed in exactly the same way. After an hour I started laughing with her.
+0 So I’d tried to build a quieter place to read. A café made out of our rooms. I’d collected a folder of clips, got stuck on a dodgy audio driver and abandoned it.
+1 You said you’d finish it on a day you had free.
+0 Ah.
+1 We checked your schedule.
+1 Had to make one.
+0 For once, he leaves before I do.
+>mix
+@mix|19:40 · Wednesday|The windowsill · Audio desk
+0 A new button has appeared beside the headphones. Six tiny sliders are labelled with the same little objects I saw in Theresa’s drawing. The seventh has my face on it.
+6 Found the mixer yet? I left you something very expensive on channel seven. Cost me a whole evening and half a packet of biscuits.
+3 I put the kettle on for my bit and then remembered the whole point was to make somewhere quiet. Sorry about the tap.
+2 You’re welcome for the ambience. If you need me I’ll be in discussions with the Michelin people.
+0 The future call is a mix of old sounds. That explains the chair, the spoon, the running water. It doesn’t explain why I sound like I’m about to miss a train.
+0 I solo channel seven. The whine of my old graphics card comes through. A page turns. My voice starts half a beat too early, like a badly cut sample.
+0 “Wait. Don’t start without me.”
+0 This time I let the last two seconds play. Behind my voice, buried under the fan noise, I hear a tiny descending tune.
+0 It’s the sound our old reading bot made when someone closed a room. I wrote that tune myself. Three notes, because four was beyond my ability.
+?What do you do with the last two seconds?
+keys|Ask Kye to play the original file.
+witness|Ask Savini what got cut from the sentence.
+pet|Press the little paw under channel seven.
+book|Turn the voices down and open the next chapter.
+@keys|19:46 · Wednesday|Screen share · Kye
+6 Give me a second. I’m balancing the mic on a box of spare fans. If the camera falls over, pretend you didn’t see how many I have.
+0 I watch a blue waveform expand across Kye’s screen. She pulls the edge of my clip to the right. An extra five seconds rolls out like a tape measure.
+0 “Wait. Don’t start without me. I’m getting the biscuits. And somebody give the room a name this time.”
+6 You left the recorder running. That was my favourite take. I kept the short version because you sounded like the lead in a murder mystery.
+0 She opens the event settings. There’s a scheduled closing time of 23:59 and a completely empty title field. The calendar only shows named events.
+6 The archive previews the mix under the closing time. Horrible label. I know. I wrote it at three in the morning.
+0 The text cursor blinks. I can fix the calendar in about two seconds. I have a feeling they’ve known that all along.
+>door
+@witness|19:46 · Wednesday|Voice · Small Claims Court
+4 I’m glad somebody finally cares about context. Theresa, please show the court what you were asked to remove from the drawing.
+5 Sure. It was ugly anyway.
+0 A layer switches on. A giant brass plaque appears over the window. It reads “Untitled Room (6)”. Under it, in red, someone has written “NAME BEFORE MIDNIGHT”.
+2 In my defence I suggested The Mile High Chai Club and nobody even reacted.
+4 That was the reaction.
+0 Savini plays the rest of the clip. I hear myself asking somebody to name the room. Then I hear myself walk into what sounds like a closed door.
+4 Now look at the calendar filter. Named events only. Your birthday’s in there, Nahal. It’s waiting for a title.
+5 I did try writing Happy Birthday on the sign. It was sweet. Then it looked like the table was for rent at a bowling alley.
+>door
+@pet|19:46 · Wednesday|The windowsill · Under the desk
+7 Permission denied.
+0 I try again, this time with the concentrated patience of a man who has spent much of his adult life failing to touch cats.
+7 Permission denied. Reason supplied by administrator — cold hands.
+3 WAIT. Don’t click him. Just leave the pointer there. He’s shy.
+0 I let go of the mouse. One orange paw creeps out, hooks the arrow and drags it into the little box under the table. My cursor comes back wearing a strawberry hat.
+3 He likes you!! I drew that frame at breakfast. I didn’t think you’d find it so soon.
+0 In exchange for my cursor the cat drops a silver key. I click it. A blank sign swings down over the window.
+7 Lost property • one name. Please return before 23:59.
+3 We left the naming to you. Till then the calendar thinks today’s empty. I promise there’s a whole café in there.
+>door
+@book|19:46 · Wednesday|Chapter 65
+0 I mute the voice channel and let the room sounds play. Just for five minutes. The vending machine has finally worked up the courage to offer the ticket barrier a cold drink.
+0 At the end of the chapter I reach for the next button and discover my mouse hand has been resting on a folded scrap of paper.
+0 It’s the original sketch for my café app. A rectangle for a table, some circles for chairs. In the margin I’d written a fairly ambitious feature list.
+0 “No camera. No need to talk. Anyone can sit down. Whoever opens the room gets to name it.”
+0 Below that, in rather smaller writing, “Fix bug where untitled rooms disappear from calendar.”
+0 I have to take a minute to appreciate the sheer efficiency with which I’ve managed to ruin my own investigation.
+3 Hey, when you get to the end of your chapter, have a look above the window. I left a space for you there.
+>door
+@door|19:58 · Wednesday|The windowsill · Untitled
+0 The café fills my screen. Theresa’s drawing, except the steam rises now. The moon moves a few pixels. There’s a small blinking line across the blank sign above the window.
+0 Under the table are six pairs of shoes. Six little circles beside the door are grey. In the seventh chair there’s a pair of headphones exactly like mine.
+3 We were going to send you the finished thing at eight. We thought it would be cute if you got to name it yourself.
+6 Someone put the preview on the public calendar this afternoon.
+2 Someone had every reason to believe that a button labelled “publish” would publish it to a select group of people.
+4 Incredible. We have a confession and I haven’t asked a question.
+0 My phone ticks over to 19:59. A message slides out from under the drawing. It’s from the bot I’d started building in September.
+7 This room closes at 23:59. Give it a name to put today back on the calendar. Or leave it blank to keep it off the list.
+0 There’s a second line. I have to lean in to read it. “You may invite the people in the recording.” Six empty checkboxes.
+0 I’d assumed all evening that I was the one being invited. And then I remember what Tahir said. They’d made me a free day. I get to decide what to do with it.
+?What does Nahal put on the sign?
+solo|Leave it blank. I have five minutes to read.
+cat|Strawberry’s Café. Hand the key to the cat.
+root|/home/nahal. Publish the room and inspect the logs.
+trial|Small Claims Café. Summon the witnesses.
+all|The Usual Table. Tick all six boxes.
+@solo|20:00 · Wednesday|Ending 01 · Five more minutes
+0 I settle into the chair and turn the kettle up a little. The spoon clinks twice. On the other side of my headphones, someone turns a page at exactly the same time I do.
+0 I finish a chapter. Then another. Then an entire volume. I remember the tea somewhere around the second volume and drink it cold.
+0 The clock reads 23:58. One last message from Yashita shines in the corner. “Did you get a minute to yourself?”
+0 I send her a screenshot of the last page.
+3 YOU FINISHED SOMETHING ON YOUR BIRTHDAY!!
+0 A banner stretches across the screen. “Happy birthday, Nahal. Save this room?” I have sixty seconds to think of a name.
+0 I click “Remind me in five minutes.”
+7 Thursday, December 24. The room has expired.
+0 Somewhere in my headphones, a woman laughs. Eight minutes later, she does it again.
+!Five More Minutes
+@cat|20:00 · Wednesday|Ending 02 · Permission granted
+0 I slide the key across the table. Strawberry picks it up in his teeth, climbs onto the keyboard and changes the title to a very long string of lowercase g’s.
+7 Wednesday, December 23 restored. Room owner • Strawberry.
+3 I gave him a little bit of admin access for the animation. I’m sure it’s fine.
+0 Nihal joins the room. Strawberry kicks him out. Nihal joins the room. Strawberry kicks him out.
+4 I would like to retain this cat on a permanent basis.
+0 A paw appears at the edge of my screen. I rest the cursor beside it and wait. The kitten bumps his forehead against the arrow.
+7 Permission granted • one pet.
+0 I take a screenshot. I take another in case the first one didn’t save. I send both to the group.
+1 Happy birthday, Nahal. Retiring at your peak is a respectable choice.
+2 CAN SOMEONE PLEASE LET ME IN
+0 The kitten curls up on the enter key. I think we’ll give him another five minutes.
+!Permission Granted
+@root|20:00 · Wednesday|Ending 03 · Root access
+0 Wednesday slides back into the calendar. My little plane lands on the square, taxies up to the edge and stops exactly one pixel short of the border.
+6 Nice. Check the last line of the log.
+7 20:00:00   Scheduled task completed. One process still running.
+0 I expand the process tree. There’s a tiny audio player called kettle. It’s been running continuously since September.
+6 Remember how you said the app was using too much CPU? Found your bug. You started a new kettle every time someone joined and never turned the old ones off.
+0 I ask how many.
+6 You want the number before or after I joined to test it?
+0 She unmutes the original mix for half a second. I hear what can only be described as a C919 going around at full thrust.
+6 Happy birthday, Nahal. I’ve sent you a patch. And a recording of the kettles in case you miss the airport.
+0 I merge the patch. I keep the recording.
+!Root Access
+@trial|20:00 · Wednesday|Ending 04 · Objection!
+4 The court calls Nihal to the stand. Please state your name and explain why there are two identical spoon noises in the recording.
+2 My name is being used against me. Also I dropped it once, but it sounded better twice. Are we allowed to eat the exhibits?
+0 Theresa shares a new drawing. It’s the same café, except the sheep now occupies the bench and Nihal is wearing the unresolved lavender wig.
+5 I had most of it drawn before you asked.
+4 The defendant stands accused of spoiling a surprise, impersonating a restaurant and asking me about microwaves at six in the morning.
+1 Guilty.
+2 You’re supposed to be my witness!
+1 I witnessed it.
+0 I sentence Nihal to sing Happy Birthday without changing the subject. He gets as far as “dear Nahal” before asking whether anyone else thinks the moon looks unusually close tonight.
+4 A mistrial. Same time next year?
+0 Wednesday appears on the calendar, followed immediately by a court summons for next December. I accept both.
+!Objection!
+@all|20:00 · Wednesday|True ending · The usual table
+0 Six invitations go out. In the drawing, the chairs slide back one by one. Six avatars pop into their seats. For a few seconds the only sound is the tap running in my left ear.
+0 Then I hear it. Clink. Clink.
+0 I pause the mix.
+0 Clink.
+2 Sorry. I’m trying to do it live and the spoon keeps bouncing under the fridge.
+0 I look down at the seven little circles. Every one of them is green. The fake recording has stopped, and the café sounds almost exactly the same.
+3 HAPPY BIRTHDAY NAHAL!! Okay wait. Everybody turn your cameras off. I made little party hats for the avatars and your actual heads are in the way.
+5 I got the plane a hat too.
+6 I’ve got a small technical announcement. Somebody’s connected twice.
+0 I count. Seven chairs. Eight green circles. The eighth one has my name on it.
+0 For one glorious second I think I’m about to meet a future version of myself. Then I hear my own voice coming back at me half a second late.
+1 Your phone.
+0 I disconnect my phone.
+4 For the minutes, the missing day was found, the duplicate Nahal was removed, and the cake is about to be served.
+2 Quick question before we start. If I put a candle in a sandwich does that make it a cake or does it just make it a fire hazard?
+0 Six microphones light up at once. I reach for my tea. It’s cold. I get up to make another cup and hear someone counting down to the birthday song.
+0 “Wait. Don’t start without me.”
+0 Silence.
+0 Then Kye plays the clip back. Same words. Same timing. Even the chair squeaks in the right place.
+6 Told you I could predict the future.
+1 Leaving.
+0 This time I catch the little bit of text that follows his name. Tahir has left General. Tahir has joined The Usual Table.
+0 He’s been testing the room all afternoon.
+3 Nahal? You’re still there, right?
+0 I sit down. Seven little party hats bob up and down on the screen. One of them is balanced on a plane.
+0 “Yeah. Go on, then.”
+0 They sing in six different keys. Halfway through, a microwave beeps in the background.
+2 THAT’S the sound I meant.
+!The Usual Table
+</script>
+<script>
+const el=id=>document.getElementById(id), names=['Nahal','Tahir','Nihal','Yashita','Savini','Theresa','Kye','Strawberry'], faces=el('faces'), options=el('options'), dialog=document.querySelector('dialog')
+const art=el('drawing')
+document.body.style.setProperty('--cafe','url('+art.lastElementChild.src+')')
+el('art').onclick=()=>{pauseReading();art.classList.remove('zoom');art.showModal()}
+el('zoom').onclick=()=>art.classList.toggle('zoom')
+const scenes={}
+let s
+for(const row of el('script').textContent.trim().split('\n')){
+ if(row.startsWith('@')){
+  const [id,time,place]=row.slice(1).split('|')
+  scenes[id]=s={id,time,place,lines:[],choices:[]}
+ }else if(row[0]==='?')s.question=row.slice(1)
+ else if(row[0]==='>')s.next=row.slice(1)
+ else if(row[0]==='!')s.end=row.slice(1)
+ else if(/^\d /.test(row))s.lines.push([Number(row[0]),row.slice(2)])
+ else if(row)s.choices.push(row.split('|'))
+}
+names.forEach((n,i)=>{
+ const f=document.createElement('figure')
+ f.innerHTML='<i></i><figcaption>'+n+'</figcaption>'
+ f.firstChild.style.backgroundPosition=(i%4*100/3)+'% '+(i<4?0:100)+'%'
+ faces.append(f)
+})
+let path=[],playing=false,timer,msg,slot,ends=[]
+try{slot=JSON.parse(localStorage.day23save||'null');ends=JSON.parse(localStorage.day23ends||'[]')}catch{}
+function say(t){el('notice').textContent=t;clearTimeout(msg);msg=setTimeout(()=>el('notice').textContent='',1800)}
+function pauseReading(){playing=false;clearTimeout(timer);el('auto').textContent='Auto'}
+function put(label,fn,hot=false){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=fn;if(hot)b.className='hot';options.append(b)
+}
+function enter(id,index=0){
+ path.push([id,index]);render()
+}
+function advance(){
+ if(!path.length)return
+ const [id,i]=path.at(-1),a=scenes[id]
+ if(i>=a.lines.length)return
+ if(i+1===a.lines.length&&a.next)enter(a.next)
+ else enter(id,i+1)
+}
+function jump(){
+ pauseReading()
+ while(path.length){
+  const [id,i]=path.at(-1),a=scenes[id]
+  if(i>=a.lines.length)break
+  path.push(i+1===a.lines.length&&a.next?[a.next,0]:[id,i+1])
+ }
+ render()
+}
+function lastChoice(){
+ pauseReading()
+ while(path.length){
+  const [id,i]=path.pop()
+  if(scenes[id].question&&i===scenes[id].lines.length){path.push([id,i]);break}
+ }
+ render()
+}
+function render(){
+ clearTimeout(timer)
+ options.replaceChildren()
+ const [id,i]=path.at(-1)||[],a=scenes[id],line=a?.lines[i]
+ const [person,words]=line||[-1,'']
+ document.querySelector("footer").hidden=!a
+ if(!line)pauseReading()
+ const cafe=['drawing','chair','shadows','sky','door','solo','cat','trial','root','all'].includes(id)
+ el('art').hidden=!cafe
+ document.body.classList.toggle('cafe',cafe)
+ ;[...faces.children].forEach((f,k)=>{f.hidden=k===7&&person!==7;f.className=k===person?'lit':''})
+ el('clock').textContent=a?.time||'23 DEC 2026  /  NAHAL OS'
+ el('where').textContent=a?.place||'7 friends online'
+ el('count').textContent=(!a||a.end&&!line)?ends.length+' / 5 endings':line?(i+1)+' / '+a.lines.length:'Your choice'
+ el('who').textContent=a?(line?names[person]:'Nahal'):'✦   An online mystery'
+ const body=el('text')
+ body.textContent=words
+ if(!a){
+  body.innerHTML='<h1>The Day That<br>Didn’t Exist</h1>There’s a recording of a call you haven’t made yet. You’re the last person to speak.<br><small>About 12 minutes · Play as Nahal · Five endings</small>'
+  put('Start reading  ▸',()=>enter('start'),true)
+  if(slot)put('Resume save',restore)
+ }else if(line){
+  put('Next  ▸',advance,true)
+  if(playing)timer=setTimeout(advance,900+words.split(/\s+/).length*230)
+ }else if(a.end){
+  if(!ends.includes(a.end)){ends.push(a.end);try{localStorage.day23ends=JSON.stringify(ends)}catch{}}
+  if(ends.length===5)window.dispatchEvent(new Event('allEndings'))
+  el('who').textContent='✦  Happy birthday, Nahal!'
+  el('count').textContent=ends.length+' / 5 endings'
+  body.textContent=a.end+'  ·  The End'
+  put('Try a different ending',lastChoice,true)
+  put('Back to title',title)
+ }else{
+  body.textContent=a.question
+  for(const [key,label] of a.choices)put(label,()=>enter(key))
+ }
+ el('back').disabled=path.length<2
+ for(const k of ['auto','skip'])el(k).disabled=!line
+ for(const k of ['home','save','log'])el(k).disabled=!a
+ el('load').disabled=!slot
+}
+function title(){path=[];render()}
+function restore(){if(slot){pauseReading();path=slot.slice();render();say('Save loaded')}}
+el('home').onclick=title
+el('skip').onclick=jump
+el('back').onclick=()=>{pauseReading();path.pop();render()}
+el('auto').onclick=()=>{if(playing)pauseReading();else{playing=true;el('auto').textContent='Pause';render()}}
+el('save').onclick=()=>{
+ slot=path.slice()
+ try{localStorage.day23save=JSON.stringify(slot);say('Game saved')}catch{say('Saved for this session')}
+}
+el('load').onclick=restore
+el('card').onclick=e=>{if(!e.target.closest('button')&&!getSelection().toString())advance()}
+el('log').onclick=()=>{
+ pauseReading()
+ const log=el('history');log.replaceChildren()
+ path.forEach(([id,i],j)=>{
+  const a=scenes[id],line=a.lines[i],p=document.createElement('p')
+  const b=document.createElement('b')
+  b.textContent=line?names[line[0]]:'Nahal'
+  p.append(b,'  '+(line?.[1]||a.choices.find(c=>c[0]===path[j+1]?.[0])?.[1]||a.question||a.end));log.append(p)
+ })
+ dialog.showModal();dialog.scrollTop=dialog.scrollHeight
+}
+document.onkeydown=e=>{
+ if(dialog.open||art.open||e.repeat)return
+ if(e.key==='ArrowRight'||(e.key===' '&&e.target===document.body)){e.preventDefault();advance()}
+ if(e.key==='ArrowLeft')el('back').click()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseReading()})
+window.addEventListener('pauseReading',pauseReading)
+window.allEndingsFound=()=>ends.length===5
+render()
+</script></html>

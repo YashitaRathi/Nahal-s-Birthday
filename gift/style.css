@@ -298,3 +298,9 @@ output{z-index:1000000}
  #win4 .shortcuts{justify-content:center}
  #win4:not(.max){height:min(540px,92%)}
 }
+#win11:not(.max){width:min(960px,94%);height:min(760px,94%)}
+#win11 section{padding:0;overflow:hidden;display:flex}
+#win11 iframe{width:100%;height:100%;border:0;background:#151429}
+#win11 .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#tasks button[title="The Day That Didn’t Exist"] span{display:inline-block;max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+@media(max-width:750px){#tasks button[title="The Day That Didn’t Exist"] span{display:none}}

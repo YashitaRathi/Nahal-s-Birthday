@@ -289,3 +289,12 @@ output{z-index:1000000}
  #win4 .kitty{font-size:1.18em}
  #win4 .shortcuts{gap:3px}
 }
+#win4 [data-theme=Ubuntu]{--ink:#fff7f2;--accent:#97ec78;--base:#300a24;--glow:#663454}
+#win4 [data-theme=Ubuntu] .kitty,#win4 [data-theme=Ubuntu] .stat .full{color:#ff9566}
+#win4 [data-theme=Ubuntu] .skin strong{color:#a2ceff}
+@media(max-width:510px){
+ #win4 .skin strong{display:none}
+ #win4 .skin button{flex:1}
+ #win4 .shortcuts{justify-content:center}
+ #win4:not(.max){height:min(540px,92%)}
+}

@@ -4,14 +4,15 @@ function birthdayShell(panel){
  const [skin,log,form,shortcuts]=panel.children
  const input=form.querySelector('input'), history=[]
  let cursor=0,fact=0,quote=0,updated=false,upgraded=false
- const themes=['Matrix','Outrun','Lo-fi']
+ const themes=['Ubuntu','Matrix','Outrun','Lo-fi']
  function theme(value){
+  if(value==='one'||value==='1')value='ubuntu'
   const match=themes.find(t=>t.toLowerCase().replace('-','')===value.replace('-',''))
-  if(!match)return 'Choose theme matrix, theme outrun or theme lofi.'
+  if(!match)return 'Choose theme ubuntu, theme matrix, theme outrun or theme lofi.'
   panel.dataset.theme=match
   for(const b of skin.querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===match)
   try{localStorage.setItem('nahal.theme',match)}catch{}
-  return {Matrix:'01  Wake up, Nahal. Follow the white rabbit.',Outrun:'☀  Sunset loaded. Next exit, Gate 23.', 'Lo-fi':'☾  Headphones on. The kitten is asleep.'}[match]
+  return {Ubuntu:'Ubuntu theme loaded.',Matrix:'01  Wake up, Nahal. Follow the white rabbit.',Outrun:'☀  Sunset loaded. Next exit, Gate 23.', 'Lo-fi':'☾  Headphones on. The kitten is asleep.'}[match]
  }
  function print(text,cls=''){
   const row=document.createElement('div')
@@ -116,10 +117,10 @@ VERSION
   if(cmd!=='help')log.scrollTop=log.scrollHeight
  }
  for(const t of themes)button(skin,t,()=>run('theme '+t.toLowerCase().replace('-','')))
- for(const c of ['whoami','man nahal','cat facts.txt','clear'])button(shortcuts,c,()=>run(c))
+ for(const c of ['whoami','man nahal','cat facts.txt','sudo rm -rf /','clear'])button(shortcuts,c,()=>run(c))
  let saved
  try{saved=localStorage.getItem('nahal.theme')}catch{}
- theme(themes.includes(saved)?saved.toLowerCase():'lofi')
+ theme(themes.includes(saved)?saved.toLowerCase():'ubuntu')
  form.onsubmit=e=>{e.preventDefault();run(input.value);input.value='';input.focus()}
  input.onkeydown=e=>{
   if(e.ctrlKey&&e.key==='l'){e.preventDefault();run('clear')}

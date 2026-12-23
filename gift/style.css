@@ -211,9 +211,6 @@ output{z-index:1000000}
 #win4 section button{font:inherit;font-size:13px;background:var(--base);color:var(--ink);padding:5px 8px;border:1px solid var(--glow);box-shadow:none}
 #win4 section button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--accent);color:var(--base)}
 #win4 .scrollback{position:relative;overflow:auto;flex:1;min-height:86px;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--accent) var(--base)}
-#win4 .scrollback:before{content:"☾   ♫   ·   ✧";display:block;background:linear-gradient(90deg,#231937 5%,#23193722),url(lofi.webp?v=21) center 39%/cover;padding:18px 12px;font-size:18px;color:var(--accent);margin-bottom:10px}
-#win4 [data-theme=Matrix] .scrollback:before{content:"01001110  01000001  01001000  01000001  01001100";background:linear-gradient(90deg,#004423,#031308);font-size:13px;letter-spacing:1px}
-#win4 [data-theme=Outrun] .scrollback:before{content:"▶▶  NIGHT DRIVE";background:radial-gradient(circle at 79% 84%,#ffab56 0 30px,transparent 31px),linear-gradient(#230d52,#b22990);color:white}
 #win4 .prompt,#win4 label{color:var(--accent);font-weight:bold}
 #win4 .prompt{margin-top:9px}
 #win4 form{flex-wrap:nowrap;border-top:1px solid var(--glow);padding-top:6px}
@@ -269,3 +266,26 @@ output{z-index:1000000}
 .cookLogin button{padding:6px;font:18px var(--font-pixel);min-height:36px;background:#a7c7b6}
 #win10 .arcade:has(.cookLogin)>button{font-size:19px;padding:8px;margin:7px 2px 0}
 @media(max-width:400px){.cookLogin>div{flex-wrap:wrap}.cookLogin label{flex-basis:100%}.cookLogin button{flex:1}}
+#win4 .fetch{padding:6px 4px;line-height:1.42}
+#win4 .identity{display:flex;align-items:center;gap:clamp(12px,4vw,32px)}
+#win4 .identity strong{display:inline-block;color:var(--accent);border-bottom:1px dashed currentColor;padding-bottom:3px;margin-bottom:4px}
+#win4 .kitty{white-space:pre;color:var(--accent);font-size:1.35em;line-height:1.18}
+#win4 .kitty span{position:relative}
+#win4 .kitty span:after{content:"-.-";position:absolute;left:0;color:var(--accent);visibility:hidden}
+#win4 .stat{margin-top:12px}
+#win4 .stat div{display:flex;align-items:center;gap:12px;color:var(--ink);max-width:420px}
+#win4 .stat .full{color:var(--accent)}
+#win4 .stat i{height:12px;flex:1;background:var(--glow);mask:repeating-linear-gradient(90deg,black 0 calc(5% - 2px),transparent 0 5%)}
+#win4 .full i{background:currentColor}
+#win4 .stat b{width:4ch;text-align:right}
+@media(prefers-reduced-motion:no-preference){
+ #win4 .kitty span{animation:kittyBlink 4.2s steps(1) infinite}
+ #win4 .kitty span:after{animation:kittyEyes 4.2s steps(1) infinite}
+ @keyframes kittyBlink{94%{color:transparent;text-shadow:none}98%{color:inherit}}
+ @keyframes kittyEyes{94%{visibility:visible}98%{visibility:hidden}}
+}
+@media(max-width:440px){
+ #win4 .fetch,#win4 form label{font-size:clamp(12px,3.55vw,14px)}
+ #win4 .kitty{font-size:1.18em}
+ #win4 .shortcuts{gap:3px}
+}

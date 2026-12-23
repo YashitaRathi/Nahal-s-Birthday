@@ -1,6 +1,6 @@
 function birthdayShell(panel){
  if(panel.dataset.theme)return
- panel.innerHTML='<div class="skin"><strong>~/birthday</strong></div><div class="scrollback" role="log" tabindex="0"></div><form><label for="cmd">nahal:~$</label><input id="cmd" aria-label="Command" placeholder="Type help" autocomplete="off" autocapitalize="none" spellcheck="false"><button aria-label="Run command">↵</button></form><div class="shortcuts"></div>'
+ panel.innerHTML='<div class="skin"><strong>~/birthday</strong></div><div class="scrollback" role="log" tabindex="0"></div><form><label for="cmd">nahal@birthday:~$</label><input id="cmd" aria-label="Command" placeholder="Type help" autocomplete="off" autocapitalize="none" spellcheck="false"><button aria-label="Run command">↵</button></form><div class="shortcuts"></div>'
  const [skin,log,form,shortcuts]=panel.children
  const input=form.querySelector('input'), history=[]
  let cursor=0,fact=0,quote=0,updated=false,upgraded=false
@@ -46,7 +46,22 @@ function birthdayShell(panel){
   return '████████████ 100%\nWisdom +1   •   Sleep schedule held back.\nBirthday patch installed. No reboot required.'
  })
  add('sudo apt install cake','Bake a fresh package',()=> '      i i i\n    __|_|_|__\n   |~*~*~*~*~|\n   |_________|\nDependencies satisfied. Make a wish! ♡')
- add('neofetch','Inspect birthday hardware',()=> '  /\\_/\\    nahal@birthday\n ( o.o )   OS     Nahal OS\n  > ^ <    GPU    8 visual novels rendered\n           RAM    Full of inside jokes\n           Theme  '+panel.dataset.theme)
+ function profile(){
+  const card=print('','fetch')
+  card.innerHTML='<div class="identity"><div class="kitty" aria-label="ASCII cat"> /\\_/\\\n( <span>o.o</span> )\n &gt; ^ &lt;</div><div><strong>nahal@birthday</strong>\nOS: Nahal Linux\nShell: zsh\nStatus: Birthday Boy</div></div>'
+  for(const [label,value] of [['Love for cute anime girls',100],['Love for web novels and manga',100],['Actually getting time to do things',0]]){
+   const stat=document.createElement('div')
+   stat.className='stat'
+   stat.textContent=label
+   const meter=document.createElement('div')
+   meter.innerHTML='<i aria-hidden="true"></i><b>'+value+'%</b>'
+   if(value)meter.className='full'
+   stat.append(meter)
+   card.append(stat)
+  }
+ }
+ add('neofetch','Show Nahal’s profile',profile)
+ add('fastfetch','Show Nahal’s profile',profile)
  add('whoami','Check privileges',()=> 'nahal · birthday boy · root access to the cake')
  add('ls','Browse the home folder',()=> 'facts.txt   quotes.txt   party.txt   love.txt')
  add('fact','Read the next fact',()=>read('facts',fact++))
@@ -72,7 +87,7 @@ function birthdayShell(panel){
   if(!raw)return
   history.push(raw)
   cursor=history.length
-  print('nahal:~$ '+raw,'prompt')
+  print('nahal@birthday:~$ '+raw,'prompt')
   const cmd=raw.toLowerCase().replace(/\s+/g,' ')
   const result=commands.has(cmd)?commands.get(cmd).fn():
    cmd.startsWith('echo ')?raw.slice(5):
@@ -83,7 +98,7 @@ function birthdayShell(panel){
   if(cmd!=='help')log.scrollTop=log.scrollHeight
  }
  for(const t of themes)button(skin,t,()=>run('theme '+t.toLowerCase().replace('-','')))
- for(const c of ['help','sudo apt update','fact','quote'])button(shortcuts,c,()=>run(c))
+ for(const c of ['neofetch','sudo apt update','fact','quote'])button(shortcuts,c,()=>run(c))
  let saved
  try{saved=localStorage.getItem('nahal.theme')}catch{}
  theme(themes.includes(saved)?saved.toLowerCase():'lofi')
@@ -96,8 +111,6 @@ function birthdayShell(panel){
    input.value=history[cursor]||''
   }
  }
- print('✦  NAHAL OS   /   birthday shell','prompt')
- print('Welcome back, Nahal. Type help or tap a command below.')
- if(window.collection?.facts?.length)run('fact')
+ profile()
  if(matchMedia('(pointer:fine)').matches)input.focus()
 }

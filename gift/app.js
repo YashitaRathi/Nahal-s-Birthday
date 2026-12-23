@@ -65,7 +65,8 @@ const badges=[
  ['RAM upgrade','Match all six pairs.'],
  ['Cloud storage','Send a wish to the stars.'],
  ['Out of context','Read through the quote collection.'],
- ['Root access, courtesy of a cat','Crack the secret folder.']
+ ['Root access, courtesy of a cat','Crack the secret folder.'],
+ ['Cat herder','Catch the cat nine times.'],['Tech support','Clear twelve birthday errors.']
 ]
  
 function key(){return live?'nahal.earned':'demo.earned'}
@@ -83,7 +84,7 @@ function earn(i){
  window.badgeTimer=setTimeout(()=>$('output').textContent='',2500)
 }
 function awards(){
- panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 5</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
+ panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 7</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
 }
 function quotes(i=0){
  if(!lines.length){panel.textContent='No quotes saved yet.';return}
@@ -106,5 +107,6 @@ function secret(){
  else $('[role=alert]').textContent='Hint: m _ _ w'
  }
 }
+if(id>=8)return arcade(panel,id===8,earn)
 ;[home,mail,game,wish,terminal,quotes,awards,secret][id]()
 }

@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret']
-const icon=i=>'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Cat.exe','Fix the Computer']
+const icon=i=>i===8?'<img alt="" src="../assets/images/cat.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
  if(!on)return

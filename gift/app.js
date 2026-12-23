@@ -98,7 +98,7 @@ function openDecember(panel,earn){
  const frame=document.createElement('iframe')
  const win=panel.parentElement
  frame.title=names[11]
- frame.src='december/index.html?v=36'
+ frame.src='december/index.html?v=37'
  frame.onload=()=>{
   const reader=frame.contentWindow
   reader.document.addEventListener('pointerdown',()=>{

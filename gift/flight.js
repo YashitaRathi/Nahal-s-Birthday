@@ -42,8 +42,14 @@ function gate23(panel,earn){
 
 function catchJets(panel,earn){
  panel.classList.add('arcade')
- function intro(title,desc){
+ function intro(title,desc,won=false){
  panel.innerHTML=icon(10)+'<h2>'+title+'</h2><p>'+desc+'</p><p>Tap a lane, drag or use ← → to move the runway.</p>'
+ if(won){
+  panel.lastChild.remove()
+  const gift=button(panel,"Open your gift ♡",()=>window.open("https://cozycookbook.duckdns.org/login","_blank","noopener,noreferrer"))
+  gift.title="Cozy Cookbook · opens in a new tab"
+  gift.after(" ")
+ }
  button(panel,'▶ '+(title==='COMAC Catch'?'Start flight':'Fly again'),play)
  }
  function play(){
@@ -98,7 +104,7 @@ function catchJets(panel,earn){
  if(lives===0||score===10){
  win.onkeydown=null
  if(score===10)earn(7)
- return score===10?intro('ALL HAIL COMAC','Ten safe landings. Gate 23 is ready for the birthday flight!'):intro('Grounded!',score+' COMAC jets landed. Missing a COMAC or catching a Boeing costs one heart.')
+ return score===10?intro('ALL HAIL COMAC','Ten safe landings. A birthday delivery has arrived for Captain Nahal!',true):intro('Grounded!',score+' COMAC jets landed. Missing a COMAC or catching a Boeing costs one heart.')
  }
  }
  }

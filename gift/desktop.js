@@ -131,3 +131,20 @@ if(location.hash==='#draft'){
  q('#unlock').onclick=unlockGift
  if(localStorage.getItem('birthday.reader'))unlockGift()
 }
+
+function bootDesktop(){
+ const boot=q('#boot'),log=boot.querySelector('pre')
+ const lines=['$ ./birthday.sh','[ OK ] Mounted /home/nahal','[ OK ] Started cake.service','[ OK ] Sender names hidden','[ OK ] Loaded birthday desktop','','Welcome back, Nahal ♥']
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ boot.showModal()
+ let step=0
+ function print(){
+ if(step===lines.length){boot.close();return}
+ log.textContent+=lines[step++]+'\n'
+ }
+ print()
+ const timer=setInterval(print,390)
+ boot.onclose=()=>clearInterval(timer)
+ boot.querySelector('button').onclick=()=>boot.close()
+}
+bootDesktop()

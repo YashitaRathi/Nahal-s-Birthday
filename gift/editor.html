@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Nahal OS • Editor</title><link rel=stylesheet href="style.css?v=4">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Nahal OS • Editor</title><link rel=stylesheet href="style.css?v=5">
 <style>
 body{width:min(680px,92%);margin:5vh auto;line-height:1.6}fieldset{background:#26364a;border:1px solid #a7bbd2;margin:22px 0;padding:16px;min-width:0}legend{background:#f4d8e5;color:#26364a;font:24px var(--font-pixel);padding:2px 12px}textarea{display:block;width:100%;background:#10151c;color:white;font:16px/1.6 var(--font-mono);padding:10px;min-height:125px}a{color:#a7c7b6}button{margin:6px 0}button:disabled{opacity:.55}#uid{overflow-wrap:anywhere;color:#d5c9e9}#status{color:#f6c1d6}
 </style>
@@ -13,8 +13,9 @@ Drafts stay in this browser. Enter one item per line, in display order. Blank li
 <p>Connect to get this browser’s ID. Only an approved editor can publish. Publishing replaces the entire collection, including any sections left blank.</p>
 <button id=connect>Connect Firebase</button><div id=uid></div>
 <button id=load disabled>Load published copy</button> <button id=publish disabled>Publish to Nahal</button>
+<p><button id=check disabled>Check RSVPs</button></p><div id=results></div>
 <p id=notice role=status></p><a href="setup.txt">Access setup</a>
-<script src="content.js?v=4"></script><script>
+<script src="content.js?v=5"></script><script>
 const el=id=>document.getElementById(id),keys=['quotes','facts','letters']
 function fill(data){for(const key of keys)el(key).value=data[key].join('\n')}
 function draft(){
@@ -28,7 +29,7 @@ function draft(){
 }
 if(localStorage.getItem(draftKey))fill(JSON.parse(localStorage.getItem(draftKey)))
 el('save').onclick=draft
-el('preview').onclick=()=>{if(draft())window.open('./?v=4#draft','_blank','noopener')}
+el('preview').onclick=()=>{if(draft())window.open('./?v=5#draft','_blank','noopener')}
 let connection
 async function action(fn){
  el('notice').textContent='Connecting…'
@@ -36,7 +37,7 @@ async function action(fn){
 }
 el('connect').onclick=()=>action(async()=>{
  connection=await connectGift();el('uid').textContent='Browser ID — '+connection.uid
- el('load').disabled=el('publish').disabled=false
+ el('check').disabled=el('load').disabled=el('publish').disabled=false
  return 'Connected. Access is checked when you load or publish.'
 })
 el('load').onclick=()=>action(async()=>{
@@ -50,4 +51,33 @@ el('publish').onclick=()=>action(async()=>{
  if(!data||!confirm('Replace all published quotes, facts and approved letters with this draft?'))return 'Cancelled.'
  await connection.save(data);return 'Published. Reload the gift to see changes.'
 })
-</script></html>
+</script>
+<script>
+function asLine({name,message}){
+ const flat=s=>String(s||'').replace(/[\r\n]+/g,' ').trim()
+ return flat(name).replaceAll('|','｜')+' | '+flat(message)
+}
+function inDraft(line){
+ return el('letters').value.split('\n').some(s=>s.replace(/\s*\|\s*/,' | ').trim()===line)
+}
+el('check').onclick=()=>action(async()=>{
+ const results=el('results')
+ results.replaceChildren()
+ const lines=[...new Set((await connection.messages()).filter(x=>x.message?.trim()&&x.name?.trim()).map(asLine))]
+ const missing=lines.filter(line=>!inDraft(line))
+ for(const line of missing){
+ const row=document.createElement('fieldset'),add=document.createElement('button')
+ row.style.overflowWrap='anywhere'
+ row.textContent=line
+ add.textContent='Add approved letter'
+ add.onclick=()=>{
+ if(!inDraft(line))el('letters').value=[el('letters').value.trim(),line].filter(Boolean).join('\n')
+ if(draft())row.remove()
+ el('notice').textContent=results.childElementCount+' left to review. Preview and publish when ready.'
+ }
+ row.append(document.createElement('br'),add);results.append(row)
+ }
+ return lines.length+' nonblank RSVPs · '+missing.length+' missing from this draft. Add only approved letters.'
+})
+</script>
+</html>

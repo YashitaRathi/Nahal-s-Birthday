@@ -23,3 +23,12 @@ Verify IDs directly. Keep the editor browser private. Clearing storage changes i
 Delete the corresponding access document to revoke future requests.
 Published content is one document. Preview drafts stay in localStorage on this browser.
 Only use trusted devices. Other pages on this GitHub Pages origin share browser storage.
+
+To enable Check RSVPs, merge this additional match alongside the birthdayGift
+block under /databases/{database}/documents. Keep the original RSVP create rules.
+Verify that only an editor can list messages. Never give readers that permission.
+
+match /messages/{id} {
+  allow list: if request.auth != null
+    && get(/databases/$(database)/documents/giftAccess/$(request.auth.uid)).data.role == 'editor';
+}

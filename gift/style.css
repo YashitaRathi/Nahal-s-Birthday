@@ -109,3 +109,9 @@ aside img,.bar img,#tasks img{width:23px;margin:0}
 output{z-index:1000000}
 @media(max-width:750px){#tasks span{display:none}#tasks button{padding:5px 7px}#icons{grid-template-columns:repeat(3,92px)}}
 @media(max-width:750px){#icons{grid-template-columns:repeat(4,min(23vw,88px));gap:5px;padding:10px 4px}#icons img{width:36px}#icons button{font-size:17px}#win0:not(.max){height:min(380px,93%)}#win0 section{padding:10px}#win0 section img{width:130px}}
+.sender{border:1px dashed var(--blush-pink);background:#10151c;color:#f6c1d6;max-width:100%;overflow-wrap:anywhere;box-shadow:none}
+.sender[aria-expanded=true]{background:#f6c1d6;color:#26364a}
+#boot{width:min(530px,95vw);color:#f3eff2;background:#10151c;border:none;padding:18px}
+#boot::backdrop{background:#10151c}
+#boot pre{min-height:13em;padding:0;font-size:clamp(13px,3.5vw,17px)}
+#boot pre:after{content:'▋';color:#f6c1d6}

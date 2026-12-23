@@ -9,8 +9,16 @@ function mail(i=0){
  panel.innerHTML='<small></small><blockquote></blockquote><p></p><button>← Prev</button> <button>Next →</button>'
  $('small').textContent=(live?'LETTER':'SAMPLE LETTER')+' '+(i+1)+' / '+notes.length
  $('blockquote').textContent=notes[i].message
- $('p').textContent='♥ '+notes[i].name
- panel.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>mail((i+notes.length+(j?1:-1))%notes.length))
+ const box=document.createElement('button')
+ box.className='sender'
+ function reveal(open){
+ box.textContent=open?'♥ '+notes[i].name:'▨  Reveal sender'
+ box.setAttribute('aria-expanded',String(open))
+ box.onclick=()=>reveal(!open)
+ }
+ reveal(false)
+ $('p').append(box)
+ panel.querySelectorAll(':scope > button').forEach((b,j)=>b.onclick=()=>mail((i+notes.length+(j?1:-1))%notes.length))
 }
 function terminal(){
  panel.innerHTML='<pre></pre><form><input aria-label="Command" placeholder="$ type a command" autocomplete=off></form><br><button>fact</button> <button>party</button> <button>love</button>'

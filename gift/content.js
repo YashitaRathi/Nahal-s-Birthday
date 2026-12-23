@@ -22,6 +22,10 @@ async function connectGift(){
  await session.authStateReady()
  const user=session.currentUser|| (await auth.signInAnonymously(session)).user
  const ref=db.doc(db.getFirestore(instance),'birthdayGift','published')
- return {uid:user.uid,read:async()=>{const snap=await db.getDocFromServer(ref);return snap.exists()?cleanContent(snap.data()):null},
+ const messages=async()=>{
+ const snap=await db.getDocsFromServer(db.collection(db.getFirestore(instance),"messages"))
+ return snap.docs.map(d=>d.data())
+ }
+ return {messages,uid:user.uid,read:async()=>{const snap=await db.getDocFromServer(ref);return snap.exists()?cleanContent(snap.data()):null},
  save:data=>db.setDoc(ref,cleanContent(data))}
 }

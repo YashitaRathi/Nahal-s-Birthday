@@ -158,3 +158,17 @@ output{z-index:1000000}
 .routes{justify-content:space-between;align-items:center;padding:0 16px 8px;font-size:12px;color:#a7bbd2}
 .routes button{background:none;box-shadow:none;color:#d5c9e9;padding:0;font-size:18px}
 @media(max-width:750px){#icons{grid-template-columns:repeat(4,23vw);gap:0}#icons img{width:30px}#icons button{padding:3px 1px}}
+#shutdown{color:#f6c1d6}
+#shutdown:hover,#shutdown:focus-visible{background:#f6c1d6;color:#10151c}
+#off{border:0;background:transparent;color:#f3eff2;width:min(96vw,600px);padding:10px;text-align:center}
+#off::backdrop{background:radial-gradient(ellipse at center,#26364a 0%,#10151c 70%)}
+.powerHeart{font:76px var(--font-pixel);color:#f6c1d6;text-shadow:0 0 28px #f6c1d677}
+#off pre{background:transparent;width:fit-content;margin:12px auto;min-height:9em;padding:0;font-size:clamp(12px,3vw,16px);line-height:2}
+#farewell h2{font:700 clamp(25px,5vw,35px) var(--font-heading);margin:0;color:#f4d8e5}
+#farewell p{font:600 26px var(--font-accent);margin:8px 0 26px}
+@media(prefers-reduced-motion:no-preference){
+#farewell{animation:goodnight 1s ease-out}
+.powerHeart{animation:heartbeat 1.8s ease-in-out infinite alternate}
+}
+@keyframes goodnight{from{opacity:0;transform:translateY(10px)}}
+@keyframes heartbeat{to{transform:scale(1.12)}}

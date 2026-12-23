@@ -157,6 +157,7 @@ function bootDesktop(){
  const boot=q('#boot'),log=boot.querySelector('pre')
  const lines=['$ ./birthday.sh','[ OK ] Mounted /home/nahal','[ OK ] Started cake.service','[ OK ] Sender names hidden','[ OK ] Loaded birthday desktop','','Welcome back, Nahal ♥']
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ log.textContent=""
  boot.showModal()
  let step=0
  function print(){
@@ -169,3 +170,33 @@ function bootDesktop(){
  boot.querySelector('button').onclick=()=>boot.close()
 }
 bootDesktop()
+
+const off=q('#off'),power=q('#power'),farewell=q('#farewell')
+q('#shutdown').onclick=()=>{
+ toggle(false)
+ for(const control of document.querySelectorAll('.hud button')){
+ if(control.textContent==='Pause')control.click()
+ }
+ const log=off.querySelector('pre')
+ const lines=['nahal@linux:~$ shutdown now','[ OK ] Saving birthday memories…','[ OK ] Backing up friendships…','[ OK ] Installing another year of life…']
+ let step=0,timer
+ farewell.hidden=true
+ power.textContent='Skip »'
+ off.showModal()
+ function finish(){
+ clearTimeout(timer)
+ log.textContent=lines.join('\n')
+ farewell.hidden=false
+ power.textContent='⏻  Power on'
+ power.onclick=()=>{off.close();bootDesktop()}
+ }
+ function next(){
+ if(step===lines.length)return finish()
+ log.textContent=lines.slice(0,++step).join('\n')
+ timer=setTimeout(next,700)
+ }
+ off.oncancel=e=>{e.preventDefault();power.click()}
+ power.onclick=finish
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish()
+ else next()
+}

@@ -1,0 +1,90 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url(assets/fonts/playfair-display.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url(assets/fonts/cormorant-garamond.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url(assets/fonts/space-grotesk.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(assets/fonts/ibm-plex-mono.woff2);
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VT323";
+  src: url(assets/fonts/VT323.ttf);
+  font-weight: 400;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg-desktop: #10151c;
+  --bg-window: #26364a;
+  --bg-panel: #6e86a9;
+  --sky-blue: #a7bbd2;
+  --blush-pink: #f6c1d6;
+  --soft-mint: #a7c7b6;
+  --lavender: #d5c9e9;
+  --text-primary: #f3eff2;
+  --text-secondary: #d0dbe9;
+  --text-dark: #26364a;
+  --title-bar: #f4d8e5;
+  --border-light: #a7bbd2;
+  --button-primary: #f6c1d6;
+  --button-success: #a7c7b6;
+  --font-heading: "Playfair Display", serif;
+  --font-accent: "Cormorant Garamond", serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-pixel: "VT323", monospace;
+  --edge: inset 2px 2px var(--border-light), inset -2px -2px var(--bg-desktop);
+}
+body{margin:0;background:#10151c;color:#f3eff2;font:15px var(--font-mono)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+header,.bar,footer{display:flex;justify-content:space-between;align-items:center}
+header{padding:10px 4%;background:#26364a;border-bottom:1px solid #6e86a9;font-size:13px}
+b{font:24px var(--font-pixel);color:#f6c1d6}
+main{width:min(650px,93%);margin:clamp(28px,9vh,110px) auto}
+article{background:#26364a;border:2px solid #a7bbd2;box-shadow:7px 7px #10151c}
+.bar{background:#f4d8e5;color:#26364a;padding:5px 9px;font-weight:bold}
+button{font:21px var(--font-pixel);background:#f6c1d6;color:#10151c;border:0;box-shadow:var(--edge);padding:8px 16px;cursor:pointer}
+button:hover,button:focus-visible{filter:brightness(1.15);transform:translateY(-2px)}
+#home{padding:0 7px}
+section{text-align:center;padding:26px 14px;min-height:360px;align-content:center}
+h1{font:700 clamp(31px,6vw,51px) var(--font-heading);margin:0 0 16px}
+img{width:156px;display:block;margin:auto}
+small{color:#a7c7b6;letter-spacing:2px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+nav button{padding:12px 0;background:#a7bbd2}
+nav button:first-child{background:#f6c1d6}nav button:nth-child(2){background:#a7c7b6}nav button:nth-child(3){background:#d5c9e9}
+footer{font-size:12px;color:#d0dbe9;background:#10151c;padding:6px}
+footer button{font-size:17px;background:#26364a;color:white}
+p{font:17px/1.5 var(--font-body)}
+blockquote{font:600 29px var(--font-accent);white-space:pre-wrap;overflow-wrap:anywhere}
+pre,input{background:#10151c;color:#a7c7b6;text-align:left;font:15px/1.6 var(--font-mono);padding:14px;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;border:none}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:340px;margin:auto}
+#grid button{font-size:28px;padding:10px 0}
+@media(max-width:520px){nav{grid-template-columns:1fr 1fr}blockquote{margin:18px 6px}}
+nav{margin-bottom:10px}
+#extras{display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:10px;margin-bottom:15px}
+#extras button{background:#26364a;color:#f4d8e5;padding:10px 0;font-size:clamp(16px,4vw,21px)}
+.badge{max-width:440px;text-align:left;margin:8px auto;background:#10151c;color:#d0dbe9;padding:9px 14px;font-size:13px}
+.badge strong{font:22px var(--font-pixel)}
+.won strong{color:#a7c7b6}
+output:not(:empty){position:fixed;left:50%;transform:translateX(-50%);top:5px;background:#a7c7b6;color:#10151c;padding:9px;font:20px var(--font-pixel);width:max-content;max-width:95%;pointer-events:none}
+.cat{text-align:center;background:none;color:#f6c1d6;font:22px/1.2 var(--font-mono)}
+.cat+p+form input{width:52%}

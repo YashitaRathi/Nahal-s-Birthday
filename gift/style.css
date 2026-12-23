@@ -241,3 +241,23 @@ output{z-index:1000000}
  time{white-space:nowrap;padding:0 3px}
  aside{bottom:56px;max-height:calc(100% - 60px)}
 }
+#win9 .arcade>button{margin:8px 5px}
+.cocoa svg{display:block;margin:auto;width:min(100%,310px);cursor:pointer}
+.cocoa p{min-height:2.4em;margin:5px auto}
+.cocoa .knife,.cocoa .inside,.cocoa .puff,.cocoa .flame{opacity:0}
+.cocoa[data-phase="0"] .flame{opacity:1;filter:drop-shadow(0 0 4px #ffab50)}
+.cocoa[data-phase="2"] .knife,.cocoa[data-phase="3"] .inside{opacity:1}
+.cocoa[data-phase="3"] .slice{transform:translate(23px,6px)}
+.cocoa[data-phase="3"] svg{cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ .cocoa .flame{transform-origin:0 18px;animation:candleGlow .44s ease-in-out infinite alternate}
+ .cocoa[data-phase="1"] .puff{animation:candleSmoke 1s ease-out}
+ .cocoa[data-phase="2"] .knife{animation:liftCakeKnife .35s ease-out both}
+ .cocoa[data-phase="3"] .knife{animation:sliceCake .55s ease-in}
+ .cocoa[data-phase="3"] .inside,.cocoa[data-phase="3"] .slice{transition:opacity .1s .45s,transform .55s .45s}
+}
+@keyframes candleGlow{to{transform:skewX(7deg) scaleY(.87)}}
+@keyframes candleSmoke{from{opacity:.9}to{opacity:0;transform:translate(6px,-10px)}}
+@keyframes liftCakeKnife{from{opacity:0;transform:translate(141px,25px) rotate(-15deg)}to{transform:translate(113px,65px) rotate(-32deg)}}
+@keyframes sliceCake{0%,75%{opacity:1}to{opacity:0;transform:translate(102px,89px) rotate(-45deg)}}
+.cocoa:not([data-phase="3"]) .slice{opacity:0}

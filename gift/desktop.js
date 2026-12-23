@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Anubis.exe']
-const icon=i=>i===12?'<img alt="" src="record.svg">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Night Radio']
+const icon=i=>i===12?'<img alt="" src="record.svg?v=18">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
  if(!on)return
@@ -11,7 +11,7 @@ function beep(){
  volume.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.14)
  tone.start();tone.stop(audio.currentTime+.15)
 }
-q('#sound').onclick=()=>anubis.toggle()
+q('#sound').onclick=()=>radio.toggle()
 function toggle(show){
  menu.hidden=!show;start.setAttribute('aria-expanded',show)
  if(show){search.value='';search.oninput();search.focus()}
@@ -28,7 +28,6 @@ function button(parent,label,action){
 names.forEach((name,i)=>['#icons','#list'].forEach(s=>button(q(s),icon(i)+name,()=>launch(i))))
 q("#icons").insertBefore(q("#icons").lastChild,q("#icons").children[2])
 function focusWin(w){
- if(w?.id!=='win12')anubis.scene(Number(w?.id.slice(3)||0))
  q('.active')?.classList.remove('active');q('.current')?.classList.remove('current')
  if(!w)return
  w.hidden=false;w.style.zIndex=++layer;w.classList.add('active');w.task.classList.add('current')
@@ -52,7 +51,7 @@ function launch(i,reset=false){
  const reveal=()=>focusWin([...desk.querySelectorAll('article:not([hidden])')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0])
  const minimize=()=>{w.hidden=true;reveal()}
  const maximize=()=>w.classList.toggle('max')
- const close=()=>{w.task.remove();w.remove();reveal()}
+ const close=()=>{if(i===12){radio.stop();minimize();return}w.task.remove();w.remove();reveal()}
  for(const [glyph,name,fn] of [['−','Minimize',minimize],['□','Maximize',maximize],['×','Close',close]])button(bar,glyph,fn).ariaLabel=name
  w.task=button(q('#tasks'),icon(i)+'<span> '+names[i]+'</span>',()=>w.classList.contains('active')?minimize():launch(i))
  w.task.title=names[i];w.task.ariaLabel=names[i]
@@ -104,7 +103,7 @@ function paint(){
 }
 onresize=()=>{paint();document.querySelectorAll('article:not(.max)').forEach(w=>place(w,parseFloat(w.style.left),parseFloat(w.style.top)))}
 function clock(){q('time').textContent=new Date().toTimeString().slice(0,5)}
-paint();clock();setInterval(clock,10000);launch(0)
+paint();clock();setInterval(clock,10000);launch(12);q('#win12').hidden=true;launch(0)
 function showCollection(data){
  window.collection=data
  for(const i of [1,4,5,6,8]){
@@ -179,17 +178,14 @@ function bootDesktop(login=false){
  enter.onclick=()=>{
  clearInterval(timer)
  boot.close()
- if(login)anubis.toggle()
+ if(login)radio.login(true)
  }
 }
 bootDesktop(true)
 
 const off=q('#off'),power=q('#power'),farewell=q('#farewell')
 q('#shutdown').onclick=()=>{
- anubis.shutdown(true)
- const quiet=q("#quiet")
- quiet.hidden=q("#sound").textContent!=="♫ Ⅱ"
- quiet.onclick=()=>{anubis.silence();quiet.hidden=true}
+ radio.stop()
  toggle(false)
  for(const control of document.querySelectorAll('.hud button')){
  if(control.textContent==='Pause')control.click()
@@ -205,7 +201,7 @@ q('#shutdown').onclick=()=>{
  log.textContent=lines.join('\n')
  farewell.hidden=false
  power.textContent='⏻  Power on'
- power.onclick=()=>{off.close();anubis.shutdown(false);bootDesktop()}
+ power.onclick=()=>{off.close();bootDesktop()}
  }
  function next(){
  if(step===lines.length)return finish()

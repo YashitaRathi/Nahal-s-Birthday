@@ -1,7 +1,8 @@
 function render(id,panel){
+if(id===4)return birthdayShell(panel)
 if(id===12)return radio.open(panel)
 const $=s=>s==="output"?document.querySelector(s):panel.querySelector(s.replace(/^section /,""))
-if([1,4,5].includes(id)&&!window.collection){
+if([1,5].includes(id)&&!window.collection){
  panel.textContent=window.giftMessage||'Loading your gift…'
  return
 }
@@ -24,16 +25,6 @@ function mail(i=0){
  reveal(false)
  $('p').append(box)
  panel.querySelectorAll(':scope > button').forEach((b,j)=>b.onclick=()=>mail((i+notes.length+(j?1:-1))%notes.length))
-}
-function terminal(){
- panel.innerHTML='<pre></pre><form><input aria-label="Command" placeholder="$ type a command" autocomplete=off></form><br><button>fact</button> <button>party</button> <button>love</button>'
- let i=0
- function run(c){
- let result=c==='fact'?facts[i++%facts.length]:c==='party'?'Discord • 23 Dec • 8 PM IST':c==='love'?'♥ You’re the reason everyone showed up.':c==='clear'?'':'Try fact, party, love or clear.'
- $('pre').textContent='nahal@birthday:~ $ '+c+'\n\n'+result
- }
- $('form').onsubmit=e=>{e.preventDefault();run($('input').value.trim().toLowerCase());$('input').value=''}
- panel.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.textContent));run('fact')
 }
 function game(){
  panel.innerHTML='<p>Match the six pairs • <span id=count>0</span> moves</p><div id=grid></div>'
@@ -100,5 +91,5 @@ if(id===9)return arcade(panel,earn)
 if(id===10)return catchJets(panel,earn)
 if(id===11)return gate23(panel,earn)
 if(id===13)return onceStory(panel,earn)
-;[home,mail,game,wish,terminal,quotes,awards][id]()
+;[home,mail,game,wish,,quotes,awards][id]()
 }

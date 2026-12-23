@@ -1,0 +1,103 @@
+function birthdayShell(panel){
+ if(panel.dataset.theme)return
+ panel.innerHTML='<div class="skin"><strong>~/birthday</strong></div><div class="scrollback" role="log" tabindex="0"></div><form><label for="cmd">nahal:~$</label><input id="cmd" aria-label="Command" placeholder="Type help" autocomplete="off" autocapitalize="none" spellcheck="false"><button aria-label="Run command">↵</button></form><div class="shortcuts"></div>'
+ const [skin,log,form,shortcuts]=panel.children
+ const input=form.querySelector('input'), history=[]
+ let cursor=0,fact=0,quote=0,updated=false,upgraded=false
+ const themes=['Matrix','Outrun','Lo-fi']
+ function theme(value){
+  const match=themes.find(t=>t.toLowerCase().replace('-','')===value.replace('-',''))
+  if(!match)return 'Choose theme matrix, theme outrun or theme lofi.'
+  panel.dataset.theme=match
+  for(const b of skin.querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===match)
+  try{localStorage.setItem('nahal.theme',match)}catch{}
+  return {Matrix:'01  Wake up, Nahal. Follow the white rabbit.',Outrun:'☀  Sunset loaded. Next exit, Gate 23.', 'Lo-fi':'☾  Headphones on. The kitten is asleep.'}[match]
+ }
+ function print(text,cls=''){
+  const row=document.createElement('div')
+  row.className=cls
+  row.textContent=text
+  log.append(row)
+  return row
+ }
+ const commands=new Map()
+ function add(name,hint,fn){commands.set(name,{hint,fn})}
+ function guide(){
+  const top=print('COMMANDS  /  tap to run','prompt')
+  for(const [name,{hint}] of commands){
+   const row=print('','manual')
+   button(row,name,()=>run(name))
+   row.append(hint)
+  }
+  print('↑ ↓ history   ·   Ctrl+L clear   ·   echo <text>')
+  log.scrollTop=top.offsetTop
+ }
+ add('help','Show this menu',guide)
+ add('sudo apt update','Check birthday packages',()=>{
+  updated=true
+  const current=upgraded
+  const row=print('Hit:1 birthday.local stable\nFetching cake index…')
+  setTimeout(()=>row.textContent='Hit:1 birthday.local stable\nReading package lists… Done\n'+(current?'Already at peak Nahal.':'1 upgrade available. Try sudo apt upgrade.'),850)
+ })
+ add('sudo apt upgrade','Install the annual patch',()=>{
+  if(!updated)return 'Stale cake index. Run sudo apt update first.'
+  if(upgraded)return 'Nice try. Only one birthday per year.'
+  upgraded=true
+  return '████████████ 100%\nWisdom +1   •   Sleep schedule held back.\nBirthday patch installed. No reboot required.'
+ })
+ add('sudo apt install cake','Bake a fresh package',()=> '      i i i\n    __|_|_|__\n   |~*~*~*~*~|\n   |_________|\nDependencies satisfied. Make a wish! ♡')
+ add('neofetch','Inspect birthday hardware',()=> '  /\\_/\\    nahal@birthday\n ( o.o )   OS     Nahal OS\n  > ^ <    GPU    8 visual novels rendered\n           RAM    Full of inside jokes\n           Theme  '+panel.dataset.theme)
+ add('whoami','Check privileges',()=> 'nahal · birthday boy · root access to the cake')
+ add('ls','Browse the home folder',()=> 'facts.txt   quotes.txt   party.txt   love.txt')
+ add('fact','Read the next fact',()=>read('facts',fact++))
+ add('quote','Read the next quote',()=>read('quotes',quote++))
+ add('party','Show the party invite',()=> 'Discord • 23 Dec • 8 PM IST')
+ add('love','Open a tiny letter',()=> '♥ You’re the reason everyone showed up.')
+ add('cat facts.txt','Read all facts',()=>window.collection?.facts?.join('\n')||read('facts',0))
+ add('cat quotes.txt','Read all quotes',()=>window.collection?.quotes?.join('\n')||read('quotes',0))
+ for(const name of ['party','love'])add('cat '+name+'.txt','Open '+name,commands.get(name).fn)
+ add('ping comac','Contact the control tower',()=> '64 bytes from C919 · time=9.19 ms\n0% packet loss. Cleared for takeoff. ALL HAIL COMAC.')
+ add('ping boeing','Try the other tower',()=> 'Request timed out.\nPacket arrived by COMAC instead.')
+ add('top','Find the CPU hog',()=> ' CPU%   PROCESS\n 98.9   once-upon-a-time.exe\n  1.1   trying-to-skip-it\n  0.0   sleep')
+ add('echo happy birthday','Repeat your own text',()=> 'happy birthday')
+ for(const t of themes)add('theme '+t.toLowerCase().replace('-',''),'Switch to '+t,()=>theme(t.toLowerCase()))
+ add('history','Recall this session',()=>history.map((c,i)=>(i+1)+'  '+c).join('\n'))
+ add('clear','Clear the screen',()=>log.replaceChildren())
+ function read(key,index){
+  const list=window.collection?.[key]
+  return list?.length?list[index%list.length]:window.collection?'No '+key+' saved yet.':'Gift data unavailable. Try again shortly.'
+ }
+ function run(raw){
+  raw=raw.trim()
+  if(!raw)return
+  history.push(raw)
+  cursor=history.length
+  print('nahal:~$ '+raw,'prompt')
+  const cmd=raw.toLowerCase().replace(/\s+/g,' ')
+  const result=commands.has(cmd)?commands.get(cmd).fn():
+   cmd.startsWith('echo ')?raw.slice(5):
+   cmd.startsWith('theme')?theme(cmd.slice(6)):
+   cmd.startsWith('apt ')?'Permission denied. Try sudo '+cmd:
+   'Command not found. Type help to see the birthday commands.'
+  if(result)print(result)
+  if(cmd!=='help')log.scrollTop=log.scrollHeight
+ }
+ for(const t of themes)button(skin,t,()=>run('theme '+t.toLowerCase().replace('-','')))
+ for(const c of ['help','sudo apt update','fact','quote'])button(shortcuts,c,()=>run(c))
+ let saved
+ try{saved=localStorage.getItem('nahal.theme')}catch{}
+ theme(themes.includes(saved)?saved.toLowerCase():'lofi')
+ form.onsubmit=e=>{e.preventDefault();run(input.value);input.value='';input.focus()}
+ input.onkeydown=e=>{
+  if(e.ctrlKey&&e.key==='l'){e.preventDefault();run('clear')}
+  if(['ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault()
+   cursor=Math.max(0,Math.min(history.length,cursor+(e.key==='ArrowUp'?-1:1)))
+   input.value=history[cursor]||''
+  }
+ }
+ print('✦  NAHAL OS   /   birthday shell','prompt')
+ print('Welcome back, Nahal. Type help or tap a command below.')
+ if(window.collection?.facts?.length)run('fact')
+ if(matchMedia('(pointer:fine)').matches)input.focus()
+}

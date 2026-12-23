@@ -206,3 +206,23 @@ output{z-index:1000000}
 #win13 .slots{display:grid;grid-template-columns:repeat(5,1fr)}
 #win13 .chase{display:flex;height:48px;align-items:center;justify-content:center}
 #win13 progress{display:block;margin:10px auto;accent-color:#f6c1d6}
+#win4:not(.max){width:min(626px,96%);height:min(490px,96%)}
+#win4 section{--ink:#f4e9ff;--accent:#ffc4df;--base:#201b35;--glow:#514065;display:flex;flex-direction:column;align-content:normal;text-align:left;background:var(--base);color:var(--ink);padding:10px;gap:8px;font:14px/1.55 var(--font-mono)}
+#win4 [data-theme=Matrix]{--ink:#a6ffb6;--accent:#48ff83;--base:#031308;--glow:#12532a;background:repeating-linear-gradient(#091f10 0 1px,#031308 1px 4px);text-shadow:0 0 7px #13dc5355}
+#win4 [data-theme=Outrun]{--ink:#8ffffd;--accent:#ff86da;--base:#160d36;--glow:#602175;background:linear-gradient(#160d36 65%,#401658)}
+#win4 .skin,#win4 form,#win4 .shortcuts{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#win4 .skin strong{margin-right:auto;color:var(--accent)}
+#win4 section button{font:inherit;font-size:13px;background:var(--base);color:var(--ink);padding:5px 8px;border:1px solid var(--glow);box-shadow:none}
+#win4 section button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--accent);color:var(--base)}
+#win4 .scrollback{position:relative;overflow:auto;flex:1;min-height:86px;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:var(--accent) var(--base)}
+#win4 .scrollback:before{content:"☾   ♫   ·   ✧";display:block;background:linear-gradient(90deg,#231937 5%,#23193722),url(lofi.webp?v=21) center 39%/cover;padding:18px 12px;font-size:18px;color:var(--accent);margin-bottom:10px}
+#win4 [data-theme=Matrix] .scrollback:before{content:"01001110  01000001  01001000  01000001  01001100";background:linear-gradient(90deg,#004423,#031308);font-size:13px;letter-spacing:1px}
+#win4 [data-theme=Outrun] .scrollback:before{content:"▶▶  NIGHT DRIVE";background:radial-gradient(circle at 79% 84%,#ffab56 0 30px,transparent 31px),linear-gradient(#230d52,#b22990);color:white}
+#win4 .prompt,#win4 label{color:var(--accent);font-weight:bold}
+#win4 .prompt{margin-top:9px}
+#win4 form{flex-wrap:nowrap;border-top:1px solid var(--glow);padding-top:6px}
+#win4 input{font:inherit;font-size:16px;min-width:0;flex:1;background:transparent;color:inherit;padding:4px}
+#win4 input::placeholder{color:var(--ink);opacity:.7}
+#win4 .manual{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+#win4 .manual button{text-align:left;white-space:normal}
+@media(max-width:440px){#win4 section button{padding:6px 4px;font-size:12px}#win4 .skin strong{font-size:12px}}

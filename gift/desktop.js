@@ -101,3 +101,33 @@ function paint(){
 onresize=()=>{paint();document.querySelectorAll('article:not(.max)').forEach(w=>place(w,parseFloat(w.style.left),parseFloat(w.style.top)))}
 function clock(){q('time').textContent=new Date().toTimeString().slice(0,5)}
 paint();clock();setInterval(clock,10000);launch(0)
+function showCollection(data){
+ window.collection=data
+ for(const i of [1,4,5,6]){
+ const panel=q('#win'+i+' section')
+ if(panel)render(i,panel)
+ }
+}
+if(location.hash==='#draft'){
+ const draft=localStorage.getItem(draftKey)
+ if(draft)showCollection(cleanContent(JSON.parse(draft)))
+ q('#unlock').textContent='Local draft · Exit preview'
+ q('#unlock').onclick=()=>location.assign('./?v=4')
+}else{
+ let api
+ async function unlockGift(){
+ toggle(false)
+ try{
+ api??=await connectGift()
+ const data=await api.read()
+ if(!data){alert('No collection has been published yet.');return}
+ showCollection(data);localStorage.setItem('birthday.reader','yes')
+ q('#unlock').textContent='♥　Refresh gift'
+ }catch(e){
+ if(e.code==='permission-denied'&&api)prompt('Ask the host to approve this browser ID, then choose Unlock gift again.',api.uid)
+ else alert('Could not load the gift. Check the connection and retry.')
+ }
+ }
+ q('#unlock').onclick=unlockGift
+ if(localStorage.getItem('birthday.reader'))unlockGift()
+}

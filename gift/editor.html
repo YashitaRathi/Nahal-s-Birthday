@@ -1,0 +1,53 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Nahal OS • Editor</title><link rel=stylesheet href="style.css?v=4">
+<style>
+body{width:min(680px,92%);margin:5vh auto;line-height:1.6}fieldset{background:#26364a;border:1px solid #a7bbd2;margin:22px 0;padding:16px;min-width:0}legend{background:#f4d8e5;color:#26364a;font:24px var(--font-pixel);padding:2px 12px}textarea{display:block;width:100%;background:#10151c;color:white;font:16px/1.6 var(--font-mono);padding:10px;min-height:125px}a{color:#a7c7b6}button{margin:6px 0}button:disabled{opacity:.55}#uid{overflow-wrap:anywhere;color:#d5c9e9}#status{color:#f6c1d6}
+</style>
+<b>♥　NAHAL OS / EDITOR</b><h2>Birthday collection</h2>
+Drafts stay in this browser. Enter one item per line, in display order. Blank lines are ignored.
+<fieldset><legend>01　Quotes</legend><textarea id=quotes aria-label="Quotes" placeholder="His exact words, one quote per line"></textarea>Shown in Quotes.</fieldset>
+<fieldset><legend>02　Facts</legend><textarea id=facts aria-label="Facts" placeholder="One true thing about Nahal per line"></textarea>Type fact in Terminal to cycle through these.</fieldset>
+<fieldset><legend>03　Approved letters</legend>Only include notes guests agreed to share with Nahal. Use one line per letter.<textarea id=letters aria-label="Letters" placeholder="Name | Birthday message"></textarea></fieldset>
+<button id=save>Save draft</button> <button id=preview>Preview draft ↗</button>
+<p id=status role=status></p>
+<hr><h2>Firebase</h2>
+<p>Connect to get this browser’s ID. Only an approved editor can publish. Publishing replaces the entire collection, including any sections left blank.</p>
+<button id=connect>Connect Firebase</button><div id=uid></div>
+<button id=load disabled>Load published copy</button> <button id=publish disabled>Publish to Nahal</button>
+<p id=notice role=status></p><a href="setup.txt">Access setup</a>
+<script src="content.js?v=4"></script><script>
+const el=id=>document.getElementById(id),keys=['quotes','facts','letters']
+function fill(data){for(const key of keys)el(key).value=data[key].join('\n')}
+function draft(){
+ try{
+ const data=cleanContent(Object.fromEntries(keys.map(k=>[k,el(k).value.split('\n')])))
+ if(data.letters.some(s=>!s.split('|')[0].trim()||!s.split('|').slice(1).join('|').trim()))throw Error('Use Name | Message for every letter.')
+ localStorage.setItem(draftKey,JSON.stringify(data))
+ el('status').textContent='Saved on this browser · '+keys.map(k=>data[k].length+' '+k).join(' · ')
+ return data
+ }catch(e){el('status').textContent=e.message}
+}
+if(localStorage.getItem(draftKey))fill(JSON.parse(localStorage.getItem(draftKey)))
+el('save').onclick=draft
+el('preview').onclick=()=>{if(draft())window.open('./?v=4#draft','_blank','noopener')}
+let connection
+async function action(fn){
+ el('notice').textContent='Connecting…'
+ try{el('notice').textContent=await fn()}catch(e){el('notice').textContent='Firebase unavailable or access denied. Check setup. '+(e.code||'')}
+}
+el('connect').onclick=()=>action(async()=>{
+ connection=await connectGift();el('uid').textContent='Browser ID — '+connection.uid
+ el('load').disabled=el('publish').disabled=false
+ return 'Connected. Access is checked when you load or publish.'
+})
+el('load').onclick=()=>action(async()=>{
+ const data=await connection.read()
+ if(!data)return 'Nothing published yet.'
+ if(!confirm('Replace this local draft with the published copy?'))return 'Cancelled.'
+ fill(data);draft();return 'Loaded.'
+})
+el('publish').onclick=()=>action(async()=>{
+ const data=draft()
+ if(!data||!confirm('Replace all published quotes, facts and approved letters with this draft?'))return 'Cancelled.'
+ await connection.save(data);return 'Published. Reload the gift to see changes.'
+})
+</script></html>

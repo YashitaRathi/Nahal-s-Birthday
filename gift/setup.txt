@@ -1,0 +1,25 @@
+Open https://console.firebase.google.com/project/nahal-birthday/firestore/rules
+Inside match /databases/{database}/documents add this block. Keep the invitation rules.
+Check that no other rule grants access to birthdayGift or giftAccess. Never grant clients writes to giftAccess.
+
+match /birthdayGift/published {
+  function role() {
+    return get(/databases/$(database)/documents/giftAccess/$(request.auth.uid)).data.role;
+  }
+  allow get: if request.auth != null && role() in ['editor','reader'];
+  allow create, update: if request.auth != null && role() == 'editor'
+    && request.resource.data.keys().hasOnly(['quotes','facts','letters'])
+    && request.resource.data.quotes is list
+    && request.resource.data.facts is list
+    && request.resource.data.letters is list;
+}
+
+Verify unapproved users cannot read or write this document, readers can only get it,
+and only editors can save it. Publish the merged rules.
+In Firestore Data create collection giftAccess. Use the exact browser ID from Connect
+Firebase as the document ID and add a string field role with value editor.
+For Nahal, use the ID from Start > Unlock gift on his device and role reader.
+Verify IDs directly. Keep the editor browser private. Clearing storage changes its ID.
+Delete the corresponding access document to revoke future requests.
+Published content is one document. Preview drafts stay in localStorage on this browser.
+Only use trusted devices. Other pages on this GitHub Pages origin share browser storage.

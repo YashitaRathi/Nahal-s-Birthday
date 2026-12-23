@@ -105,8 +105,6 @@ aside img,.bar img,#tasks img{width:23px;margin:0}
 #tasks img{display:inline-block;vertical-align:middle}
 #hideAll{border-top:1px solid #6e86a9}
 output{z-index:1000000}
-@media(max-width:750px){#tasks span{display:none}#tasks button{padding:5px 7px}#icons{grid-template-columns:repeat(3,92px)}}
-@media(max-width:750px){#icons{grid-template-columns:repeat(4,min(23vw,88px));gap:5px;padding:10px 4px}#icons img{width:36px}#icons button{font-size:17px}#win0:not(.max){height:min(380px,93%)}#win0 section{padding:10px}#win0 section img{width:130px}}
 .sender{border:1px dashed var(--blush-pink);background:#10151c;color:#f6c1d6;max-width:100%;overflow-wrap:anywhere;box-shadow:none}
 .sender[aria-expanded=true]{background:#f6c1d6;color:#26364a}
 #boot{width:min(530px,95vw);color:#f3eff2;background:#10151c;border:none;padding:18px}
@@ -127,7 +125,6 @@ output{z-index:1000000}
 .fault div{display:flex;justify-content:space-between;align-items:center;background:#f6c1d6;padding-left:7px;margin-bottom:5px}
 .fault button{font-size:26px;width:46px;height:40px;padding:0}
 .paused:after{content:'Ⅱ Paused';position:absolute;inset:0;background:#10151cee;display:grid;place-items:center;font:32px var(--font-pixel)}
-@media(max-width:750px){#icons{grid-template-columns:repeat(5,19vw);padding:8px 2px}#icons button{font-size:16px}}
 #win8 section{padding:14px}
 #win8 input{margin-bottom:10px}
 #win8 [role]{margin-top:8px;color:#f6c1d6}
@@ -155,7 +152,6 @@ output{z-index:1000000}
 .dialogue button+button{background:#a7c7b6}
 .routes{justify-content:space-between;align-items:center;padding:0 16px 8px;font-size:12px;color:#a7bbd2}
 .routes button{background:none;box-shadow:none;color:#d5c9e9;padding:0;font-size:18px}
-@media(max-width:750px){#icons{grid-template-columns:repeat(4,23vw);gap:0}#icons img{width:30px}#icons button{padding:3px 1px}}
 #shutdown{color:#f6c1d6}
 #shutdown:hover,#shutdown:focus-visible{background:#f6c1d6;color:#10151c}
 #off{border:0;background:transparent;color:#f3eff2;width:min(96vw,600px);padding:10px;text-align:center}
@@ -226,3 +222,22 @@ output{z-index:1000000}
 #win4 .manual{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;margin:5px 0;font-size:13px}
 #win4 .manual button{text-align:left;white-space:normal}
 @media(max-width:440px){#win4 section button{padding:6px 4px;font-size:12px}#win4 .skin strong{font-size:12px}}
+@media(max-width:750px){
+ #desk{bottom:56px}
+ #icons{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vh,20px) 4px;padding:16px 2%}
+ #icons img{width:48px;height:48px;object-fit:contain;margin:0 auto 7px}
+ #icons button{font-size:clamp(18px,5vw,21px);line-height:1.08;padding:4px 0;text-align:center;text-wrap:balance;text-shadow:1px 1px 2px #10151c,0 0 4px #10151c,0 0 7px #10151c}
+ #desk article:not(.max){width:94%;max-height:92%}
+ #win0:not(.max){height:min(460px,92%)}
+ #win0 section{padding:10px}
+ #win0 section img{width:130px}
+ .bar{padding:5px;gap:4px}
+ .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .bar button{width:40px;height:40px;padding:0;font-size:24px;flex:none}
+ footer{height:56px;gap:5px}
+ footer button{height:42px;padding:4px 9px}
+ #tasks span{display:none}
+ #tasks button{padding:5px 8px}
+ time{white-space:nowrap;padding:0 3px}
+ aside{bottom:56px;max-height:calc(100% - 60px)}
+}

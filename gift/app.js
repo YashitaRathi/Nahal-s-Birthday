@@ -66,19 +66,19 @@ const badges=[
  ['Cloud storage','Send a wish to the stars.'],
  ['Out of context','Read through the quote collection.'],
  ['Root access, courtesy of a cat','Crack the secret folder.'],
- ['Cat herder','Catch the cat nine times.'],['Tech support','Clear twelve birthday errors.']
+ ['Birthday detective','Unlock the two secret files.'],['Tech support','Clear twelve birthday errors.']
 ]
  
 function key(){return live?'nahal.earned':'demo.earned'}
 const unlocked=new Set()
 function has(i){
- try{return localStorage.getItem(key()+i)==='1'||unlocked.has(key()+i)}
- catch{return unlocked.has(key()+i)}
+ try{return localStorage.getItem(key()+(i===5?'hack':i))==='1'||unlocked.has(key()+(i===5?'hack':i))}
+ catch{return unlocked.has(key()+(i===5?'hack':i))}
 }
 function earn(i){
  if(has(i))return
- unlocked.add(key()+i)
- try{localStorage.setItem(key()+i,'1')}catch{}
+ unlocked.add(key()+(i===5?'hack':i))
+ try{localStorage.setItem(key()+(i===5?'hack':i),'1')}catch{}
  $('output').textContent='★ Unlocked · '+badges[i][0]
  clearTimeout(window.badgeTimer)
  window.badgeTimer=setTimeout(()=>$('output').textContent='',2500)
@@ -107,6 +107,7 @@ function secret(){
  else $('[role=alert]').textContent='Hint: m _ _ w'
  }
 }
-if(id>=8)return arcade(panel,id===8,earn)
+if(id===8)return hack(panel,earn,has)
+if(id===9)return arcade(panel,earn)
 ;[home,mail,game,wish,terminal,quotes,awards,secret][id]()
 }

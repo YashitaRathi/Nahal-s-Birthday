@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Nahal OS • Editor</title><link rel=stylesheet href="style.css?v=6">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><title>Nahal OS • Editor</title><link rel=stylesheet href="style.css?v=8">
 <style>
 body{width:min(680px,92%);margin:5vh auto;line-height:1.6}fieldset{background:#26364a;border:1px solid #a7bbd2;margin:22px 0;padding:16px;min-width:0}legend{background:#f4d8e5;color:#26364a;font:24px var(--font-pixel);padding:2px 12px}textarea{display:block;width:100%;background:#10151c;color:white;font:16px/1.6 var(--font-mono);padding:10px;min-height:125px}a{color:#a7c7b6}button{margin:6px 0}button:disabled{opacity:.55}#uid{overflow-wrap:anywhere;color:#d5c9e9}#status{color:#f6c1d6}
 </style>
@@ -10,12 +10,15 @@ Drafts stay in this browser. Enter one item per line, in display order. Blank li
 <button id=save>Save draft</button> <button id=preview>Preview draft ↗</button>
 <p id=status role=status></p>
 <hr><h2>Firebase</h2>
-<p>Connect to get this browser’s ID. Only an approved editor can publish. Publishing replaces the entire collection, including any sections left blank.</p>
+<p>Connect to get this browser’s ID. Only an approved editor can publish. Publishing replaces quotes, facts and letters, including any sections left blank.</p>
 <button id=connect>Connect Firebase</button><div id=uid></div>
 <button id=load disabled>Load published copy</button> <button id=publish disabled>Publish to Nahal</button>
+<fieldset><legend>04　Hack Yourself</legend>
+Choose two photos. Publishing here replaces only the two secret files. Approved readers can access both images. The puzzle is for fun.
+<div id="photos"></div><button id="sendPair" disabled>Publish both photos</button><div id="pairStatus" role="status"></div></fieldset>
 <p><button id=check disabled>Check RSVPs</button></p><div id=results></div>
-<a href="./?v=6" target=_blank>Open published gift ↗</a><p id=notice role=status></p><a href="setup.txt">Access setup</a>
-<script src="content.js?v=6"></script><script>
+<a href="./?v=8" target=_blank>Open published gift ↗</a><p id=notice role=status></p><a href="setup.txt">Access setup</a>
+<script src="content.js?v=8"></script><script>
 const el=id=>document.getElementById(id),keys=['quotes','facts','letters']
 function fill(data){for(const key of keys)el(key).value=data[key].join('\n')}
 function draft(){
@@ -29,7 +32,7 @@ function draft(){
 }
 if(localStorage.getItem(draftKey))fill(JSON.parse(localStorage.getItem(draftKey)))
 el('save').onclick=draft
-el('preview').onclick=()=>{if(draft())window.open('./?v=6#draft','_blank','noopener')}
+el('preview').onclick=()=>{if(draft())window.open('./?v=8#draft','_blank','noopener')}
 let connection
 async function action(fn){
  el('notice').textContent='Connecting…'
@@ -37,7 +40,7 @@ async function action(fn){
 }
 el('connect').onclick=()=>action(async()=>{
  connection=await connectGift();el('uid').textContent='Browser ID — '+connection.uid
- el('check').disabled=el('load').disabled=el('publish').disabled=false
+ el('sendPair').disabled=el('check').disabled=el('load').disabled=el('publish').disabled=false
  return 'Connected. Access is checked when you load or publish.'
 })
 el('load').onclick=()=>action(async()=>{
@@ -80,4 +83,43 @@ el('check').onclick=()=>action(async()=>{
  return lines.length+' nonblank RSVPs · '+missing.length+' missing from this draft. Add only approved letters.'
 })
 </script>
-</html>
+<script>
+const picks=[1,2].map(n=>{
+ const label=document.createElement('label'),input=document.createElement('input'),preview=new Image()
+ label.textContent='File 0'+n
+ input.type='file';input.accept='image/jpeg,image/png,image/webp'
+ preview.style='image-rendering:auto;max-height:160px;object-fit:contain'
+ input.onchange=()=>{
+ if(preview.src)URL.revokeObjectURL(preview.src)
+ preview.removeAttribute('src')
+ if(input.files[0])preview.src=URL.createObjectURL(input.files[0])
+ }
+ label.append(input,preview);el('photos').append(label);return input
+})
+async function compress(file){
+ const img=await createImageBitmap(file)
+ const canvas=document.createElement('canvas')
+ for(let size=1440;size>=360;size*=.75){
+ const scale=Math.min(1,size/Math.max(img.width,img.height))
+ canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+ const src=canvas.toDataURL('image/jpeg',.84)
+ if(src.length<370000){img.close();return src}
+ }
+ img.close();throw Error('Choose a smaller picture.')
+}
+el('sendPair').onclick=async()=>{
+ const status=el('pairStatus')
+ if(picks.some(p=>!p.files.length)){status.textContent='Choose both photos first.';return}
+ if(!confirm('Publish these two photos to approved gift readers?'))return
+ el('sendPair').disabled=true
+ try{
+ status.textContent='Preparing photos…'
+ const pair=await Promise.all(picks.map(p=>compress(p.files[0])))
+ await connection.savePictures(pair)
+ status.textContent='Both photos published. Refresh the gift to see them.'
+ localStorage.setItem('gift.publishedAt',Date.now())
+ }catch(e){status.textContent='Upload failed. '+(e.code||e.message)}
+ finally{el('sendPair').disabled=false}
+}
+</script></html>

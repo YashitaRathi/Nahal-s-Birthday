@@ -125,11 +125,13 @@ output{z-index:1000000}
 .hud{display:flex;align-items:center;justify-content:space-between;color:#a7c7b6;font:24px var(--font-pixel);padding-bottom:8px}
 .hud button{padding:5px 12px}
 .arena{height:calc(100% - 45px);min-height:238px;position:relative;background:#10151c radial-gradient(#6e86a955 1px,transparent 1px) 0 0/16px 16px;display:grid;grid-template:repeat(3,1fr)/repeat(2,1fr);gap:7px;padding:6px}
-.chase{background:linear-gradient(#26364a33,#10151c88),url(../assets/images/sky.svg) center/cover,#10151c}
-.chase button{position:absolute;width:64px;height:64px;translate:-50% -50%;padding:0;background:none;box-shadow:none;filter:drop-shadow(1px 1px 1px #f6c1d6)}
-.chase img{width:100%}
 .fault{background:#d0dbe9;color:#10151c;font:18px var(--font-pixel);box-shadow:var(--edge);align-self:center;padding-bottom:6px}
 .fault div{display:flex;justify-content:space-between;align-items:center;background:#f6c1d6;padding-left:7px;margin-bottom:5px}
 .fault button{font-size:26px;width:46px;height:40px;padding:0}
 .paused:after{content:'Ⅱ Paused';position:absolute;inset:0;background:#10151cee;display:grid;place-items:center;font:32px var(--font-pixel)}
 @media(max-width:750px){#icons{grid-template-columns:repeat(5,19vw);padding:8px 2px}#icons button{font-size:16px}}
+#win8 section{padding:14px}
+#win8 input{margin-bottom:10px}
+#win8 [role]{margin-top:8px;color:#f6c1d6}
+.photo{margin:12px auto;align-content:center;height:calc(100% - 90px);min-height:140px;background:#10151c}
+.photo img{width:100%;height:100%;object-fit:contain;image-rendering:auto}

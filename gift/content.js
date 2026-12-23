@@ -13,6 +13,8 @@ function cleanContent(data){
  if(!Array.isArray(data?.[key]))throw Error('Invalid collection')
  result[key]=data[key].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim())
  }
+ const pair=data.facts.find(x=>x?.kind==='secretPair')?.images
+ if(Array.isArray(pair)&&pair.length===2&&pair.every(x=>typeof x==='string'&&x.startsWith('data:image/jpeg;base64,')))result.pictures=pair
  return result
 }
 async function connectGift(){
@@ -26,6 +28,21 @@ async function connectGift(){
  const snap=await db.getDocsFromServer(db.collection(db.getFirestore(instance),"messages"))
  return snap.docs.map(d=>d.data())
  }
- return {messages,uid:user.uid,read:async()=>{const snap=await db.getDocFromServer(ref);return snap.exists()?cleanContent(snap.data()):null},
- save:data=>db.setDoc(ref,cleanContent(data))}
+ // Published rules allow three list fields. Keep one typed attachment separate
+ // from the plain strings that the terminal and editor display.
+ function update(data,pictures){
+ return db.runTransaction(db.getFirestore(instance),async tx=>{
+ const snapshot=await tx.get(ref)
+ if(!snapshot.exists()&&!data)throw Error('Publish the birthday collection first.')
+ const current=snapshot.data()||{}
+ const content=cleanContent(data||current)
+ const pair=pictures||cleanContentIfPresent(current)
+ const {facts,quotes,letters}=content
+ if(pair)facts.push({kind:'secretPair',images:pair})
+ tx.set(ref,{facts,quotes,letters})
+ })
+ }
+ function cleanContentIfPresent(data){return data.facts?cleanContent(data).pictures:null}
+ return {savePictures:pair=>update(null,pair),messages,uid:user.uid,read:async()=>{const snap=await db.getDocFromServer(ref);return snap.exists()?cleanContent(snap.data()):null},
+ save:data=>update(data)}
 }

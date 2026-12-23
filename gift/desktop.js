@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Cat.exe','Fix the Computer']
-const icon=i=>i===8?'<img alt="" src="../assets/images/cat.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges','Secret','Hack Yourself','Fix the Computer']
+const icon=i=>i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
  if(!on)return
@@ -103,7 +103,7 @@ function clock(){q('time').textContent=new Date().toTimeString().slice(0,5)}
 paint();clock();setInterval(clock,10000);launch(0)
 function showCollection(data){
  window.collection=data
- for(const i of [1,4,5,6]){
+ for(const i of [1,4,5,6,8]){
  const panel=q('#win'+i+' section')
  if(panel)render(i,panel)
  }
@@ -120,7 +120,7 @@ if(location.hash==='#draft'){
  if(draft)showCollection(cleanContent(JSON.parse(draft)))
  giftStatus('Local draft preview')
  q('#unlock').textContent='Exit preview'
- q('#unlock').onclick=()=>location.replace('./?v=6')
+ q('#unlock').onclick=()=>location.replace('./?v=8')
 }else{
  let api,busy=false
  async function unlockGift(){

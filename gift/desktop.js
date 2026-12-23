@@ -25,8 +25,12 @@ q('#hideAll').onclick=()=>{document.querySelectorAll('article').forEach(w=>w.hid
 function button(parent,label,action){
  const b=document.createElement('button');b.innerHTML=label;b.onclick=action;parent.append(b);return b
 }
-names.forEach((name,i)=>['#icons','#list'].forEach(s=>button(q(s),icon(i)+name,()=>launch(i))))
-q("#icons").insertBefore(q("#icons").children[11],q("#icons").children[2])
+names.forEach((name,i)=>{
+ if(i===3)return // Wish is a reward for completing Match.
+ const shortcut=button(q("#icons"),icon(i)+name,()=>launch(i))
+ if(i===12)q("#icons").insertBefore(shortcut,q("#icons").children[2])
+ button(q("#list"),icon(i)+name,()=>launch(i))
+})
 for(const selector of ["#icons","#list"]){
  const steam=button(q(selector),'<img alt="" src="steam.svg">Steam',()=>{
   toggle(false)

@@ -27,6 +27,13 @@ function button(parent,label,action){
 }
 names.forEach((name,i)=>['#icons','#list'].forEach(s=>button(q(s),icon(i)+name,()=>launch(i))))
 q("#icons").insertBefore(q("#icons").children[11],q("#icons").children[2])
+for(const selector of ["#icons","#list"]){
+ const steam=button(q(selector),'<img alt="" src="steam.svg">Steam',()=>{
+  toggle(false)
+  window.open("https://steampunkgame.vercel.app/","_blank","noopener,noreferrer")
+ })
+ steam.title="Steampunk flight game · steampunkgame.vercel.app (opens in a new tab)"
+}
 function focusWin(w){
  q('.active')?.classList.remove('active');q('.current')?.classList.remove('current')
  if(!w)return

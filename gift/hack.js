@@ -1,20 +1,38 @@
 function hack(panel,earn,has){
+ const pick=values=>values[Math.floor(Math.random()*values.length)]
+ const code=pick([3,5,9,11])
+ const blocks=pick([24,40,56,72])
+ const quota=pick([125000,175000,225000,275000])
  const stages=[
- ['Find your location','nahal@linux:~$ ___\n/home/nahal','Which command prints the full path of your current directory?',['pwd'],'Use the initials of print working directory.'],
- ['Look around','nahal@linux:~$ ___\nMusic/   Documents/   secret/','Which two-letter command lists the files and folders here?',['ls'],'Take the first and third letters of list.'],
- ['Enter the secret folder','nahal@linux:~$ ___\nnahal@linux:~/secret$','What command moves you into the secret directory?',['cd secret','cd secret/','cd ./secret','cd ./secret/','cd ~/secret','cd ~/secret/','cd /home/nahal/secret','cd /home/nahal/secret/'],'Use the initials of change directory, a space, then the folder name.']
+ ['The missing log', 'bash$ { echo A; echo B >&2; echo C >&3; } 3>&1 1>cake.log 2>&3 3>&1',
+ 'What goes to the terminal, then to cake.log? Give two groups of letters separated by a space. Ignore newlines.',
+ ['B AC'],'Trace the redirects left to right. Duplicating a descriptor copies its current destination.'],
+ ['False success', 'set -o pipefail\n(exit 7) | (exit '+code+') | true\necho "$?" "${PIPESTATUS[@]}"',
+ 'What four numbers does Bash print, in order? Use spaces.',
+ [code+' 7 '+code+' 0'],'The pipeline status and the three individual statuses are expanded before echo runs.'],
+ ['Inherited permissions','umask 077\n# Directory default ACL\nuser::rwx\nuser:nahal:rwx\ngroup::r-x\nmask::rwx\nother::---\n# A different user creates a new file\nopen("gift", O_CREAT|O_WRONLY, 0640)',
+ 'What effective permissions does the named user nahal get? Use three characters, like rwx.',
+ ['r--'],'With a default ACL, the requested group mode limits the inherited ACL mask.'],
+ ['Vanishing disk space',' # ext4 · 4 KiB filesystem blocks\n # stat output: inode links size blocks (%b)\n a.jpg  721  2  8388608  '+blocks+'\n b.jpg  721  2  8388608  '+blocks+'\n # A viewer holds a.jpg open.\n # Both names are unlinked.',
+ 'How many KiB of file allocation remain pinned now and after the last close? Assume no other references. Enter two numbers.',
+ [blocks/2+' 0'],'Count unique inodes. GNU stat %b uses 512-byte units here, even for sparse files.'],
+ ['The throttled renderer','cgroup v2 · CPU-bound workers\nparent/cpu.max    '+quota+' 100000\nchild/cpu.max     180000 50000\nchild/cpuset.cpus.effective  0-2,6\nworkers: 8   siblings: idle',
+ 'At most how many CPU-seconds can this child use over 20 seconds aligned to both periods? Assume no bursts or quota carryover.',
+ [String(quota/5000)],'Compare both quota-to-period ratios with the allowed CPU count. The tightest ceiling wins.']
  ]
  const get=s=>panel.querySelector(s)
  function puzzle(i){
  const [title,log,question,answer,hint]=stages[i]
- panel.innerHTML='<small>HACK YOURSELF　 /　0'+(i+1)+' OF 03</small><h2>'+title+'</h2><pre>'+log+'</pre><p>'+question+'</p><form><input aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="$ enter command" required><button>Enter ↵</button> <button type="button">Hint</button></form><div role="status"></div>'
+ panel.innerHTML='<small>EXPERT　 /　0'+(i+1)+' OF 05</small><h2>'+title+'</h2><pre></pre><p>'+question+'</p><form><input aria-label="Answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="$ answer" required><button>Enter ↵</button> <button type="button">Hint</button></form><div role="status"></div>'
+ get('pre').textContent=log
+ panel.scrollTop=0
  get('button[type]').onclick=()=>get('[role]').textContent=hint
  get('form').onsubmit=e=>{
  e.preventDefault()
- if(!answer.includes(get('input').value.trim().replace(/\s+/g,' '))){get('[role]').textContent='Try lowercase commands or use Hint.';get('input').select();return}
+ if(!answer.includes(get('input').value.trim().replace(/\s+/g,' '))){get('[role]').textContent='Check your result and the answer format.';get('input').select();return}
  beep()
- if(i<2)return puzzle(i+1)
- earn(5);gallery(0)
+ if(i<stages.length-1)return puzzle(i+1)
+ earn(5);localStorage.setItem('linuxExpert.v1','yes');gallery(0)
  }
  }
  function gallery(i){
@@ -27,5 +45,5 @@ function hack(panel,earn,has){
  get('button').onclick=()=>gallery(1-i)
  get('button:last-child').onclick=()=>puzzle(0)
  }
- if(has(5))gallery(0);else puzzle(0)
+ if(has(5)&&localStorage.getItem("linuxExpert.v1"))gallery(0);else puzzle(0)
 }

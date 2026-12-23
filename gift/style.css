@@ -135,3 +135,4 @@ output{z-index:1000000}
 #win8 [role]{margin-top:8px;color:#f6c1d6}
 .photo{margin:12px auto;align-content:center;height:calc(100% - 90px);min-height:140px;background:#10151c}
 .photo img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
+#win8 pre{font-size:13px;line-height:1.35;padding:9px;margin:8px 0}#win8 h2,#win8 p{margin:6px 0}#win8 p{font-size:15px}

@@ -1,6 +1,6 @@
 const q=s=>document.querySelector(s),desk=q('#desk'),menu=q('aside'),search=q('input'),start=q('#start')
-const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Lo-fi Radio']
-const icon=i=>i===12?'<img alt="" src="record.svg?v=18">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
+const names=['Birthday','Letters','Match','Wish','Terminal','Quotes','Badges',,'Hack Yourself','Fix the Computer','COMAC Catch','Gate 23','Lo-fi Radio','Once Upon a Time.exe']
+const icon=i=>i===13?'<img alt="" src="book.svg">':i===12?'<img alt="" src="record.svg?v=18">':i===10?'<img alt="" src="jet.svg">':i===11?'<img alt="" src="ticket.svg">':i===8?'<img alt="" src="hack.svg">':i===9?'<img alt="" src="repair.svg">':'<img alt="" src="../assets/icons/'+[0,1,5,3,8,4,2,6][i]+'.svg">'
 let layer=1,audio,on=false
 function beep(){
  if(!on)return
@@ -26,7 +26,7 @@ function button(parent,label,action){
  const b=document.createElement('button');b.innerHTML=label;b.onclick=action;parent.append(b);return b
 }
 names.forEach((name,i)=>['#icons','#list'].forEach(s=>button(q(s),icon(i)+name,()=>launch(i))))
-q("#icons").insertBefore(q("#icons").lastChild,q("#icons").children[2])
+q("#icons").insertBefore(q("#icons").children[11],q("#icons").children[2])
 function focusWin(w){
  q('.active')?.classList.remove('active');q('.current')?.classList.remove('current')
  if(!w)return

@@ -67,7 +67,7 @@ const badges=[
  ['Out of context','Read through the quote collection.'],
  , // Retired badge 4. Preserve saved IDs.
  ['Birthday detective','Unlock the two secret files.'],['Tech support','Clear twelve birthday errors.'],
- ['All hail COMAC','Land ten COMAC jets.'],['Frequent flyer','Discover all three Gate 23 endings.']
+ ['All hail COMAC','Land ten COMAC jets.'],['Frequent flyer','Discover all three Gate 23 endings.'],['Time well wasted','Finish Once Upon a Time.exe.']
 ]
  
 function key(){return live?'nahal.earned':'demo.earned'}
@@ -85,7 +85,7 @@ function earn(i){
  window.badgeTimer=setTimeout(()=>$('output').textContent='',2500)
 }
 function awards(){
- panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 8</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
+ panel.innerHTML='<small>ACHIEVEMENTS　'+badges.filter((_,i)=>has(i)).length+' / 9</small>'+badges.map(([name,hint],i)=>'<div class="badge '+(has(i)?'won':'')+'"><strong>'+(has(i)?'★':'☆')+'　'+name+'</strong><br>'+hint+'</div>').join('')
 }
 function quotes(i=0){
  if(!lines.length){panel.textContent='No quotes saved yet.';return}
@@ -99,5 +99,6 @@ if(id===8)return hack(panel,earn,has)
 if(id===9)return arcade(panel,earn)
 if(id===10)return catchJets(panel,earn)
 if(id===11)return gate23(panel,earn)
+if(id===13)return onceStory(panel,earn)
 ;[home,mail,game,wish,terminal,quotes,awards][id]()
 }
